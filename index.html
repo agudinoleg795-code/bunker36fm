@@ -263,56 +263,45 @@
         .tonearm-head {
             width: 13px;
             height: 20px;
-            background: linear-gradient(180deg, #ff7722, #cc3300);
-            border: 1px solid #ffaa66;
-            border-radius: 3px;
+            background: var(--neon-orange);
             margin: -2px auto 0;
-            box-shadow: 0 0 10px rgba(255, 85, 0, 0.6);
+            border-radius: 2px;
+            box-shadow: 0 0 8px var(--neon-orange);
         }
 
-        .station-title {
+        .station-header {
             text-align: center;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
-        .station-title h1 {
+        .station-title {
             font-size: 38px;
             font-weight: 900;
             letter-spacing: 2px;
-            text-transform: uppercase;
-            line-height: 1.05;
-            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            margin-bottom: 4px;
         }
         .station-sub {
             font-size: 12px;
             font-weight: 800;
             color: var(--neon-orange);
             letter-spacing: 1.5px;
-            margin-top: 6px;
-            text-transform: uppercase;
+            line-height: 1.4;
         }
 
-        .controls {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
         .play-btn {
             width: 100%;
-            max-width: 280px;
-            background: linear-gradient(180deg, #ff6a00 0%, #cc2e00 100%);
+            padding: 16px;
+            background: linear-gradient(180deg, #ff6a00 0%, #e64a00 100%);
+            border: none;
+            border-radius: 6px;
             color: #fff;
-            border: 1px solid #ff9d52;
-            padding: 14px 24px;
-            font-size: 15px;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
             cursor: pointer;
-            text-transform: uppercase;
-            box-shadow: 0 4px 18px rgba(255, 85, 0, 0.45);
-            transition: transform 0.15s, filter 0.2s;
+            box-shadow: 0 4px 20px rgba(255, 85, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+            transition: transform 0.1s ease;
+            margin-bottom: 16px;
         }
         .play-btn:active {
             transform: scale(0.98);
@@ -321,299 +310,18 @@
         .volume-box {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 18px;
-            padding: 8px 14px;
-            background: rgba(10, 10, 10, 0.65);
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.45);
             border: 1px solid #2a2a2a;
-            border-radius: 5px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 16px;
         }
-        .volume-box span {
-            font-size: 13px;
-            color: var(--neon-orange);
-            font-weight: 700;
-        }
-        input[type="range"] {
+        .volume-box input[type="range"] {
             -webkit-appearance: none;
             width: 100%;
-            max-width: 220px;
-            height: 4px;
-            background: #333;
-            border-radius: 2px;
+            height: 5px;
+            background: #2c2c2c;
+            border-radius: 3px;
             outline: none;
-        }
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            background: var(--neon-orange);
-            cursor: pointer;
-            box-shadow: 0 0 8px var(--neon-orange);
-        }
-
-        .tracks-panel {
-            background: rgba(10, 10, 10, 0.88);
-            border: 1px solid #2e2e2e;
-            border-radius: 5px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .track-box {
-            border-left: 3px solid #444;
-            padding-left: 12px;
-        }
-        .track-box.now {
-            border-left-color: var(--neon-orange);
-            background: rgba(255, 85, 0, 0.08);
-            padding: 9px 12px;
-            border-radius: 0 4px 4px 0;
-        }
-        .track-box.next {
-            border-left-color: var(--neon-green);
-        }
-
-        .track-label {
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 3px;
-        }
-        .now .track-label { color: var(--neon-orange); }
-        .next .track-label { color: var(--neon-green); }
-        .prev .track-label { color: var(--text-muted); }
-
-        .track-name {
-            font-size: 14px;
-            font-weight: 600;
-            color: #f5f5f5;
-            word-break: break-word;
-        }
-        .prev .track-name {
-            font-size: 13px;
-            color: #aaaaaa;
-        }
-
-        .footer {
-            margin-top: 18px;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255, 85, 0, 0.35);
-            text-align: center;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1px;
-            color: #e0e0e0;
-            text-transform: uppercase;
-        }
-        .footer a {
-            color: var(--neon-orange);
-            text-decoration: none;
-            border-bottom: 1px dashed rgba(255, 85, 0, 0.6);
-        }
-
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.25; }
-        }
-        @keyframes equalize {
-            0% { transform: scaleY(0.35); }
-            50% { transform: scaleY(1.15); }
-            100% { transform: scaleY(0.5); }
-        }
-    </style>
-</head>
-<body>
-
-<div class="bunker-frame" id="playerContainer">
-    <div class="rivet tl"></div>
-    <div class="rivet tr"></div>
-    <div class="rivet bl"></div>
-    <div class="rivet br"></div>
-
-    <div class="inner-border">
-        <div class="top-bar">
-            <div class="live-badge">
-                <span class="live-dot"></span> ON AIR • LIVE
-            </div>
-            <div class="location-tag">ВОРОНЕЖ • 100% РУССКИЙ РОК</div>
-        </div>
-
-        <div class="turntable-section">
-            <div class="eq eq-left">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-
-            <div class="vinyl-wrapper" onclick="togglePlay()">
-                <div class="vinyl">
-                    <div class="rad-label">
-                        <svg width="54" height="54" viewBox="0 0 100 100">
-                            <circle cx="50" cy="50" r="10" fill="#111"/>
-                            <path d="M50 50 L30 15 A40 40 0 0 1 70 15 Z" fill="#111"/>
-                            <path d="M50 50 L85 50 A40 40 0 0 1 65 85 Z" fill="#111"/>
-                            <path d="M50 50 L35 85 A40 40 0 0 1 15 50 Z" fill="#111"/>
-                            <circle cx="50" cy="50" r="14" fill="none" stroke="#ff6600" stroke-width="3.5"/>
-                        </svg>
-                    </div>
-                </div>
-                <div class="tonearm">
-                    <div class="tonearm-base"></div>
-                    <div class="tonearm-rod"></div>
-                    <div class="tonearm-head"></div>
-                </div>
-            </div>
-
-            <div class="eq eq-right">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-        </div>
-
-        <div class="station-title">
-            <h1>БУНКЕР 36</h1>
-            <div class="station-sub">MK-IV REACTOR • РОК-РАДИО ВОРОНЕЖА</div>
-        </div>
-
-        <div class="controls">
-            <button class="play-btn" id="playBtn" onclick="togglePlay()">▶ ВКЛЮЧИТЬ ЭФИР</button>
-        </div>
-
-        <div class="volume-box">
-            <span>🔊</span>
-            <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.9" oninput="setVolume(this.value)">
-        </div>
-
-        <div class="tracks-panel">
-            <div class="track-box now">
-                <div class="track-label">🔥 Сейчас играет</div>
-                <div class="track-name" id="nowPlaying">Загрузка эфира...</div>
-            </div>
-
-            <div class="track-box next">
-                <div class="track-label">⏭ Следующий трек</div>
-                <div class="track-name" id="nextTrack">Ожидается...</div>
-            </div>
-
-            <div class="track-box prev">
-                <div class="track-label">⏮ Играло ранее</div>
-                <div class="track-name" id="prevTrack">Загрузка истории...</div>
-            </div>
-        </div>
-
-        <div class="footer">
-            ПРЯМОЙ ЭФИР 24/7 • <a href="https://vk.ru/club232186268" target="_blank">ПРИСЫЛАЙ ТРЕКИ В ЛС</a>
-        </div>
-    </div>
-</div>
-
-<script>
-                    const STATION_LOGIN = "bunker36fm";
-        const STREAMS = [
-            "https://listen1.myradio24.com/bunker36fm,
-            "https://myradio24.com",
-            "https://myradio24.org"
-    ];
-
-
-    const apiUrl = `https://myradio24.com{STATION_LOGIN}/status.json`;
-
-    const audio = new Audio();
-    audio.preload = "none";
-    audio.volume = 0.9;
-
-    const container = document.getElementById('playerContainer');
-    const playBtn = document.getElementById('playBtn');
-    let isPlaying = false;
-    let streamIndex = 0;
-
-    function setVolume(val) {
-        audio.volume = val;
-    }
-
-    function tryPlayStream(index) {
-        if (index >= STREAMS.length) {
-            playBtn.innerHTML = '▶ ВКЛЮЧИТЬ ЭФИР';
-            alert("Не удалось подключиться к потоку. Проверьте, запущено ли вещание в панели MyRadio24.");
-            return;
-        }
-        audio.src = STREAMS[index] + "?t=" + Date.now();
-        audio.play().then(() => {
-            container.classList.add('playing');
-            playBtn.innerHTML = '❚❚ ПАУЗА ЭФИРА';
-            isPlaying = true;
-            streamIndex = index;
-            updateTracks();
-        }).catch(() => {
-            tryPlayStream(index + 1);
-        });
-    }
-
-    function togglePlay() {
-        if (!isPlaying) {
-            playBtn.innerHTML = '⏳ ПОДКЛЮЧЕНИЕ...';
-            tryPlayStream(0);
-        } else {
-            audio.pause();
-            audio.src = "";
-            container.classList.remove('playing');
-            playBtn.innerHTML = '▶ ВКЛЮЧИТЬ ЭФИР';
-            isPlaying = false;
-        }
-    }
-
-    function extractTrackName(item) {
-        if (!item) return "";
-        if (typeof item === 'string') return item;
-        if (typeof item === 'object') {
-            if (item.song) return item.song;
-            if (item.title && item.artist) return `${item.artist} - ${item.title}`;
-            if (item.title) return item.title;
-            if (item.name) return item.name;
-        }
-        return "";
-    }
-
-    async function updateTracks() {
-        try {
-            const response = await fetch(apiUrl + "?_=" + Date.now(), {
-                cache: "no-store"
-            });
-            const data = await response.json();
-
-            const currentSong = extractTrackName(data.song);
-            if (currentSong) {
-                document.getElementById('nowPlaying').textContent = currentSong;
-            }
-
-            let nextSong = "";
-            if (Array.isArray(data.nextsongs) && data.nextsongs.length > 0) {
-                nextSong = extractTrackName(data.nextsongs[0]);
-            } else if (data.nextsong) {
-                nextSong = extractTrackName(data.nextsong);
-            }
-            document.getElementById('nextTrack').textContent = nextSong || "Автодиджей Бункер 36";
-
-            if (Array.isArray(data.songs) && data.songs.length > 1) {
-                const prevSong = extractTrackName(data.songs[1]);
-                if (prevSong) {
-                    document.getElementById('prevTrack').textContent = prevSong;
-                }
-            }
-        } catch (e) {
-            console.log("Ошибка загрузки треков:", e);
-        }
-    }
-
-    updateTracks();
-    setInterval(updateTracks, 8000);
-</script>
-
-</body>
-    </html>
     
