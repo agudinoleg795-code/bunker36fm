@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff5500">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="БУНКЕР 36">
 <title>БУНКЕР 36 • Рок-радио Воронежа</title>
 <style>
 :root{--o:#ff5500;--g:#00e676}
@@ -12,24 +16,20 @@ body{background:#070707;color:#fff;display:flex;justify-content:center;align-ite
 .inner{border:1px solid rgba(255,85,0,.35);padding:16px 14px;position:relative;border-radius:4px}
 .rv{position:absolute;width:13px;height:13px;background:radial-gradient(circle,#1a1a1a 25%,#666 65%,#222 100%);border-radius:50%;box-shadow:0 2px 4px #000}
 .tl{top:6px;left:6px}.tr{top:6px;right:6px}.bl{bottom:6px;left:6px}.br{bottom:6px;right:6px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:8px}
-.live{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--g);padding:4px 9px;border-radius:4px;font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--g);background:rgba(0,230,118,.08);white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:6px}
+.badges{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.live{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--g);padding:3px 7px;border-radius:4px;font-size:9.5px;font-weight:800;letter-spacing:.5px;color:var(--g);background:rgba(0,230,118,.08);white-space:nowrap}
+.rad-m{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,85,0,.45);padding:3px 7px;border-radius:4px;font-size:9.5px;font-weight:800;letter-spacing:.5px;color:#ff8833;background:rgba(255,85,0,.08);font-variant-numeric:tabular-nums;transition:all .12s ease}
+.rad-m.hot{border-color:var(--o);color:#fff;background:rgba(255,85,0,.35);box-shadow:0 0 10px rgba(255,85,0,.5)}
 .dot{width:7px;height:7px;background:var(--g);border-radius:50%;box-shadow:0 0 8px var(--g);animation:bl 1.5s infinite}
-.loc{font-size:10.5px;font-weight:800;letter-spacing:.7px;color:#ff7722;text-align:right;line-height:1.25}
+.loc{font-size:10px;font-weight:800;letter-spacing:.6px;color:#ff7722;text-align:right;line-height:1.25}
 .deck{display:flex;justify-content:center;align-items:center;position:relative;margin:10px 0 22px;height:215px}
-.eq{position:absolute;display:flex;align-items:center;gap:3px}
-.eql{left:2px}.eqr{right:2px;bottom:4px;z-index:3}
-.eq span{width:3.5px;background:var(--o);border-radius:2px;box-shadow:0 0 6px rgba(255,85,0,.5)}
-.eql span:nth-child(1),.eqr span:nth-child(1){height:14px}
-.eql span:nth-child(2),.eqr span:nth-child(2){height:26px}
-.eql span:nth-child(3),.eqr span:nth-child(3){height:44px}
-.eql span:nth-child(4),.eqr span:nth-child(4){height:58px}
-.eql span:nth-child(5),.eqr span:nth-child(5){height:40px}
-.eql span:nth-child(6),.eqr span:nth-child(6){height:22px}
-.eql span:nth-child(7),.eqr span:nth-child(7){height:12px}
-.playing .eq span{animation:eq .65s infinite alternate}
-.playing .eq span:nth-child(2n){animation-delay:.2s}.playing .eq span:nth-child(3n){animation-delay:.35s}
-.vinyl{width:205px;height:205px;border-radius:50%;background:conic-gradient(from 35deg,transparent 0,rgba(255,255,255,.08) 25deg,transparent 55deg,transparent 180deg,rgba(255,255,255,.07) 205deg,transparent 235deg),repeating-radial-gradient(circle,#0d0d0d 0,#0d0d0d 3px,#191919 4px,#0d0d0d 5px);border:3px solid var(--o);box-shadow:0 12px 30px #000,0 0 20px rgba(255,85,0,.35);display:flex;justify-content:center;align-items:center;cursor:pointer;z-index:2}
+.eq{position:absolute;display:flex;align-items:center;gap:3px;height:66px}
+.eql{left:2px}.eqr{right:2px;bottom:2px;z-index:3}
+.eq span{width:3.5px;height:12px;background:var(--o);border-radius:2px;box-shadow:0 0 6px rgba(255,85,0,.5);transition:height .07s ease-out}
+.fallback .eq span{animation:eq .65s infinite alternate}
+.fallback .eq span:nth-child(2n){animation-delay:.2s}.fallback .eq span:nth-child(3n){animation-delay:.35s}
+.vinyl{width:205px;height:205px;border-radius:50%;background:conic-gradient(from 35deg,transparent 0,rgba(255,255,255,.08) 25deg,transparent 55deg,transparent 180deg,rgba(255,255,255,.07) 205deg,transparent 235deg),repeating-radial-gradient(circle,#0d0d0d 0,#0d0d0d 3px,#191919 4px,#0d0d0d 5px);border:3px solid var(--o);box-shadow:0 12px 30px #000,0 0 20px rgba(255,85,0,.35);display:flex;justify-content:center;align-items:center;cursor:pointer;z-index:2;transition:box-shadow .08s ease}
 .playing .vinyl{animation:sp 5.5s linear infinite}
 .rad{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8800,#ff4400 55%,#aa1800);border:2.5px solid #181818;display:flex;justify-content:center;align-items:center;box-shadow:0 0 15px rgba(255,85,0,.5),inset 0 0 10px rgba(0,0,0,.65)}
 .rad svg{width:54px;height:54px;fill:#141414}
@@ -42,9 +42,11 @@ body{background:#070707;color:#fff;display:flex;justify-content:center;align-ite
 .sub{text-align:center;font-size:11.5px;font-weight:800;color:var(--o);letter-spacing:1.4px;line-height:1.35;margin-bottom:18px}
 .btn{width:100%;padding:15px;background:linear-gradient(180deg,#ff6a00,#e64a00);border:none;border-radius:6px;color:#fff;font-size:15px;font-weight:900;letter-spacing:1.4px;cursor:pointer;box-shadow:0 4px 20px rgba(255,85,0,.4),inset 0 1px 0 rgba(255,255,255,.3);margin-bottom:14px}
 .btn:active{transform:scale(.98)}
-.vol{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.45);border:1px solid #2a2a2a;padding:10px 14px;border-radius:6px;margin-bottom:14px}
+.vol{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.45);border:1px solid #2a2a2a;padding:9px 12px;border-radius:6px;margin-bottom:14px}
 .vol input{-webkit-appearance:none;width:100%;height:5px;background:#2c2c2c;border-radius:3px;outline:none}
 .vol input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--o);cursor:pointer;box-shadow:0 0 8px var(--o)}
+.tmr{background:rgba(255,85,0,.12);border:1px solid rgba(255,85,0,.4);color:#ff8833;font-size:10.5px;font-weight:800;padding:5px 8px;border-radius:4px;white-space:nowrap;cursor:pointer}
+.tmr.on{background:var(--o);color:#fff}
 .box{background:rgba(0,0,0,.55);border:1px solid #2b2b2b;border-left:3px solid var(--o);border-radius:6px;padding:10px 12px;margin-bottom:12px}
 .lbl{font-size:10.5px;font-weight:800;color:#ff7722;letter-spacing:.9px;text-transform:uppercase;margin-bottom:4px}
 .now{font-size:14px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -52,8 +54,11 @@ body{background:#070707;color:#fff;display:flex;justify-content:center;align-ite
 .hist{list-style:none;margin-top:4px;font-size:11.5px;color:#aaa}
 .hist li{padding:3px 0;border-bottom:1px solid #1c1c1c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hist li:last-child{border:none}
-.vk{display:flex;justify-content:center;align-items:center;width:100%;padding:12px;background:rgba(255,85,0,.08);border:1px solid rgba(255,85,0,.45);border-radius:6px;color:#ff8833;text-decoration:none;font-size:12.5px;font-weight:800;letter-spacing:1px}
-.st{text-align:center;font-size:11px;color:#777;margin-top:10px}
+.row{display:flex;gap:8px;margin-bottom:8px}
+.vk{flex:1;display:flex;justify-content:center;align-items:center;padding:12px 8px;background:rgba(255,85,0,.08);border:1px solid rgba(255,85,0,.45);border-radius:6px;color:#ff8833;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.8px;cursor:pointer}
+.vk:active{background:rgba(255,85,0,.2)}
+.inst{display:none;width:100%;padding:11px;background:rgba(0,230,118,.1);border:1px solid var(--g);border-radius:6px;color:var(--g);font-size:12px;font-weight:800;letter-spacing:.8px;cursor:pointer;margin-bottom:6px}
+.st{text-align:center;font-size:11px;color:#777;margin-top:6px}
 @keyframes sp{100%{transform:rotate(360deg)}}
 @keyframes bl{50%{opacity:.3}}
 @keyframes eq{0%{height:12px}100%{height:56px}}
@@ -65,18 +70,21 @@ body{background:#070707;color:#fff;display:flex;justify-content:center;align-ite
     <span class="rv tl"></span><span class="rv tr"></span>
     <span class="rv bl"></span><span class="rv br"></span>
     <div class="top">
-      <div class="live"><span class="dot"></span>ON AIR • LIVE</div>
+      <div class="badges">
+        <div class="live"><span class="dot"></span>ON AIR • LIVE • 🎧 <span id="ls">0</span></div>
+        <div class="rad-m" id="dosim">☢ ФОН: <span id="radVal">12</span> мкР/ч</div>
+      </div>
       <div class="loc">ВОРОНЕЖ • 100%<br>РУССКИЙ РОК</div>
     </div>
     <div class="deck">
-      <div class="eq eql"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="vinyl" onclick="togglePlay()">
+      <div class="eq eql" id="eql"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="vinyl" id="vinyl" onclick="togglePlay()">
         <div class="rad">
           <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="10"/><path d="M50 50 L27 10 A46 46 0 0 1 73 10 Z"/><path d="M50 50 L96 50 A46 46 0 0 1 73 90 Z"/><path d="M50 50 L27 90 A46 46 0 0 1 4 50 Z"/></svg>
         </div>
       </div>
       <div class="arm"><div class="arm-b"></div><div class="arm-r"></div><div class="arm-h"></div></div>
-      <div class="eq eqr"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="eq eqr" id="eqr"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     </div>
     <div class="title">БУНКЕР 36</div>
     <div class="sub">MK-IV REACTOR • РОК-РАДИО<br>ВОРОНЕЖА</div>
@@ -84,6 +92,7 @@ body{background:#070707;color:#fff;display:flex;justify-content:center;align-ite
     <div class="vol">
       <span>🔊</span>
       <input type="range" min="0" max="1" step="0.01" value="0.85" oninput="setVol(this.value)">
+      <button class="tmr" id="tmrBtn" type="button" onclick="cycleTimer()">⏲ Сон: Выкл</button>
     </div>
     <div class="box">
       <div class="lbl">🔥 СЕЙЧАС ИГРАЕТ</div>
@@ -94,37 +103,118 @@ body{background:#070707;color:#fff;display:flex;justify-content:center;align-ite
       <div class="lbl">🕒 НЕДАВНО ИГРАЛО</div>
       <ul class="hist" id="historyList"><li>Загрузка истории треков...</li></ul>
     </div>
-    <a class="vk" href="https://vk.ru" target="_blank" rel="noopener">ГРУППА ВКОНТАКТЕ ↗</a>
+    <div class="row">
+      <a class="vk" href="https://vk.ru" target="_blank" rel="noopener">ГРУППА ВК ↗</a>
+      <button class="vk" type="button" onclick="shareRadio()">ПОДЕЛИТЬСЯ 📤</button>
+    </div>
+    <button class="inst" id="instBtn" type="button" onclick="installApp()">📲 УСТАНОВИТЬ ПРИЛОЖЕНИЕ</button>
     <div class="st" id="status">Готов к запуску эфира</div>
   </div>
 </div>
 <audio id="radio" preload="none" crossorigin="anonymous"></audio>
 <script>
 const ST="bunker36fm",au=document.getElementById("radio"),pl=document.getElementById("player"),bt=document.getElementById("playBtn"),st=document.getElementById("status");
-let on=false;
+  let on=false,sleepLeft=0,sleepIv=null,defPrompt=null,actx=null,analyser=null,dataArr=null,rafId=null;
+const steps=[0,15,30,45,60];let stepIdx=0;
+
+function initAudioViz(){
+  if(actx)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    actx=new AC();
+    const src=actx.createMediaElementSource(au);
+    analyser=actx.createAnalyser();
+    analyser.fftSize=64;
+    src.connect(analyser);
+    analyser.connect(actx.destination);
+    dataArr=new Uint8Array(analyser.frequencyBinCount);
+  }catch(e){pl.classList.add("fallback");}
+}
+
+function renderViz(){
+  if(!on)return;
+  if(analyser&&dataArr){
+    analyser.getByteFrequencyData(dataArr);
+    let bass=0;
+    for(let i=0;i<7;i++){
+      const v=dataArr[i*2]||0;
+      if(i<3)bass+=v;
+      const h=Math.max(10,Math.round((v/255)*62));
+      barsL[i].style.height=h+"px";
+      barsR[6-i].style.height=Math.max(10,Math.round(h*0.85))+"px";
+    }
+    const bAvg=bass/3;
+    const rad=Math.round(36+(bAvg/255)*34);
+    radVal.textContent=rad;
+    dosim.classList.toggle("hot",rad>52);
+    vinyl.style.boxShadow=`0 12px 30px #000, 0 0 ${16+Math.round((bAvg/255)*26)}px rgba(255,85,0,${(0.35+(bAvg/255)*0.5).toFixed(2)})`;
+  }
+  rafId=requestAnimationFrame(renderViz);
+}
+
+function stopRadio(msg){
+  au.pause();au.src="";on=false;cancelAnimationFrame(rafId);
+  pl.classList.remove("playing","fallback");
+  barsL.forEach(b=>b.style.height="12px");barsR.forEach(b=>b.style.height="12px");
+  vinyl.style.boxShadow="";radVal.textContent="12";dosim.classList.remove("hot");
+  bt.textContent="► ВКЛЮЧИТЬ ЭФИР";st.textContent=msg||"Эфир остановлен";
+}
+
 function togglePlay(){
   if(!on){
+    initAudioViz();
+    if(actx&&actx.state==="suspended")actx.resume();
     st.textContent="Подключение к бункеру...";
     au.src="https://myradio24.org"+ST+"?t="+Date.now();
-    au.play().then(()=>{on=true;pl.classList.add("playing");bt.textContent="❚❚ ВЫКЛЮЧИТЬ ЭФИР";st.textContent="В эфире • Поток активен";}).catch(()=>{st.textContent="Ошибка потока (проверьте оплату MyRadio24)";});
-  }else{
-    au.pause();au.src="";on=false;pl.classList.remove("playing");bt.textContent="► ВКЛЮЧИТЬ ЭФИР";st.textContent="Эфир остановлен";
-  }
+    au.play().then(()=>{
+      on=true;pl.classList.add("playing");bt.textContent="❚❚ ВЫКЛЮЧИТЬ ЭФИР";st.textContent="В эфире • Поток активен";
+      radVal.textContent="36";renderViz();
+    }).catch(()=>{st.textContent="Ошибка потока (проверьте оплату MyRadio24)";});
+  }else stopRadio();
 }
 function setVol(v){au.volume=v}
+
+function cycleTimer(){
+  stepIdx=(stepIdx+1)%steps.length;
+  sleepLeft=steps[stepIdx];
+  clearInterval(sleepIv);
+  const tb=document.getElementById("tmrBtn");
+  if(!sleepLeft){tb.textContent="⏲ Сон: Выкл";tb.classList.remove("on");return;}
+  tb.textContent="⏲ "+sleepLeft+" мин";tb.classList.add("on");
+  sleepIv=setInterval(()=>{
+    sleepLeft--;
+    if(sleepLeft<=0){clearInterval(sleepIv);stepIdx=0;tb.textContent="⏲ Сон: Выкл";tb.classList.remove("on");if(on)stopRadio("Выключено по таймеру сна");}
+    else tb.textContent="⏲ "+sleepLeft+" мин";
+  },60000);
+}
+
+function shareRadio(){
+  const u=location.origin+location.pathname;
+  if(navigator.share)navigator.share({title:"БУНКЕР 36 • Рок-радио Воронежа",text:"Слушай 100% русский рок из Воронежа!",url:u});
+  else{navigator.clipboard&&navigator.clipboard.writeText(u);st.textContent="Ссылка на радио скопирована!";}
+}
+
+const iconSvg=`data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#121212"/><circle cx="256" cy="256" r="190" fill="#ff5500"/><circle cx="256" cy="256" r="34" fill="#121212"/><path d="M256 256 L175 116 A162 162 0 0 1 337 116 Z" fill="#121212"/><path d="M256 256 L418 256 A162 162 0 0 1 337 396 Z" fill="#121212"/><path d="M256 256 L175 396 A162 162 0 0 1 94 256 Z" fill="#121212"/></svg>')}`;
+const mf={name:"БУНКЕР 36 • Рок-радио Воронежа",short_name:"БУНКЕР 36",start_url:location.href,display:"standalone",background_color:"#070707",theme_color:"#ff5500",icons:[{src:iconSvg,sizes:"512x512",type:"image/svg+xml"}]};
+const lnk=document.createElement("link");lnk.rel="manifest";lnk.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(mf));document.head.appendChild(lnk);
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();defPrompt=e;document.getElementById("instBtn").style.display="block";});
+function installApp(){if(defPrompt){defPrompt.prompt();defPrompt.userChoice.then(()=>{document.getElementById("instBtn").style.display="none";defPrompt=null;});}}
+
 async function upd(){
   try{
     const r=await fetch("https://myradio24.com"+ST+"/status.json?t="+Date.now()),d=await r.json();
-    document.getElementById("nowPlaying").textContent=d.song||"Бункер 36 FM — Рок-эфир";
+    const song=d.song||"Бункер 36 FM — Рок-эфир";
+    document.getElementById("nowPlaying").textContent=song;
+    document.getElementById("ls").textContent=d.listeners??d.clients??0;
     const nx=d.nextsong||(d.nextsongs&&d.nextsongs[0]&&(d.nextsongs[0].song||d.nextsongs[0]));
     document.getElementById("nextPlaying").textContent=nx?"⏭ Далее: "+nx:"⏭ Далее: по расписанию эфира";
     if(Array.isArray(d.songs)&&d.songs.length){
       document.getElementById("historyList").innerHTML=d.songs.slice(0,5).map(s=>`<li>${s.time?s.time+" • ":""}${typeof s==="string"?s:(s.song||s.title||"")}</li>`).join("");
     }
+    if("mediaSession"in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:song,artist:"БУНКЕР 36 • Воронеж"});}
   }catch(e){document.getElementById("nowPlaying").textContent="Бункер 36 FM — Прямой эфир";}
 }
 upd();setInterval(upd,10000);
 </script>
 </body>
-  </html>
-  
+</html>
