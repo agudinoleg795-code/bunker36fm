@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БУНКЕР 36 • Рок-радио Воронежа</title>
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --neon-orange: #ff5500;
+            --neon-orange-glow: rgba(255, 85, 0, 0.45);
+            --neon-green: #00e676;
+            --text-main: #ffffff;
+            --text-muted: #999999;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #070707;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 12px;
+        }
+
+        .bunker-frame {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            background: repeating-linear-gradient(
+                -45deg,
+                #121212,
+                #121212 4px,
+                #171717 4px,
+                #171717 8px
+            );
+            border: 2px solid #442211;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.95), 0 0 30px rgba(255, 85, 0, 0.15);
+            padding: 18px 14px;
+            border-radius: 8px;
+        }
+
+        .inner-border {
+            border: 1px solid rgba(255, 85, 0, 0.35);
+            padding: 18px 16px;
+            position: relative;
+            border-radius: 4px;
+        }
+
+        .rivet {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: radial-gradient(circle, #1a1a1a 25%, #666 65%, #222 100%);
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.9), inset 0 1px 1px rgba(255,255,255,0.2);
+            z-index: 3;
+        }
+        .rivet.tl { top: 7px; left: 7px; }
+        .rivet.tr { top: 7px; right: 7px; }
+        .rivet.bl { bottom: 7px; left: 7px; }
+        .rivet.br { bottom: 7px; right: 7px; }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 8px;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid var(--neon-green);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--neon-green);
+            background: rgba(0, 230, 118, 0.08);
+            white-space: nowrap;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--neon-green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--neon-green);
+            animation: blink 1.5s infinite;
+        }
+
+        .location-tag {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: #ff7722;
+            text-transform: uppercase;
+            text-align: right;
+        }
+
+        .turntable-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            margin: 10px 0 24px;
+            min-height: 220px;
+        }
+
+        .eq-left {
+            position: absolute;
+            left: 2px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            height: 70px;
+            z-index: 1;
+        }
+
+        .eq-right {
+            position: absolute;
+            right: 2px;
+            bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            height: 55px;
+            z-index: 3;
+        }
+
+        .eq span {
+            width: 3.5px;
+            background: var(--neon-orange);
+            border-radius: 2px;
+            box-shadow: 0 0 6px var(--neon-orange-glow);
+            transition: height 0.2s ease;
+        }
+
+        .eq-left span:nth-child(1) { height: 14px; }
+        .eq-left span:nth-child(2) { height: 28px; }
+        .eq-left span:nth-child(3) { height: 48px; }
+        .eq-left span:nth-child(4) { height: 64px; }
+        .eq-left span:nth-child(5) { height: 44px; }
+        .eq-left span:nth-child(6) { height: 26px; }
+        .eq-left span:nth-child(7) { height: 14px; }
+
+        .eq-right span:nth-child(1) { height: 12px; }
+        .eq-right span:nth-child(2) { height: 24px; }
+        .eq-right span:nth-child(3) { height: 42px; }
+        .eq-right span:nth-child(4) { height: 52px; }
+        .eq-right span:nth-child(5) { height: 38px; }
+        .eq-right span:nth-child(6) { height: 22px; }
+        .eq-right span:nth-child(7) { height: 12px; }
+
+        .playing .eq span {
+            animation: equalize 0.75s infinite alternate;
+        }
+        .playing .eq span:nth-child(odd) { animation-delay: 0.15s; }
+        .playing .eq span:nth-child(2n) { animation-delay: 0.35s; }
+        .playing .eq span:nth-child(3n) { animation-delay: 0.05s; }
+
+        .vinyl-wrapper {
+            position: relative;
+            width: 215px;
+            height: 215px;
+            flex-shrink: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .vinyl {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background:
+                conic-gradient(
+                    from 35deg,
+                    transparent 0deg,
+                    rgba(255, 255, 255, 0.08) 25deg,
+                    transparent 55deg,
+                    transparent 180deg,
+                    rgba(255, 255, 255, 0.07) 205deg,
+                    transparent 235deg
+                ),
+                repeating-radial-gradient(
+                    circle at center,
+                    #0d0d0d 0px,
+                    #0d0d0d 3px,
+                    #191919 4px,
+                    #0d0d0d 5px
+                );
+            border: 3px solid var(--neon-orange);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.95), 0 0 20px rgba(255, 85, 0, 0.35);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .playing .vinyl {
+            animation: spin 5.5s linear infinite;
+        }
+
+        .rad-label {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ff8800 0%, #ff4400 55%, #aa1800 100%);
+            border: 2.5px solid #181818;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(255, 85, 0, 0.5), inset 0 0 10px rgba(0, 0, 0, 0.65);
+        }
+
+        .tonearm {
+            position: absolute;
+            top: 4px;
+            right: -16px;
+            width: 26px;
+            height: 135px;
+            transform-origin: 13px 13px;
+            transform: rotate(-16deg);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            z-index: 4;
+        }
+        .playing .tonearm {
+            transform: rotate(17deg);
+        }
+        .tonearm-base {
+            width: 26px;
+            height: 26px;
+            background: radial-gradient(circle, #333 35%, #1a1a1a 75%, #444 100%);
+            border: 2px solid #555;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
+            position: relative;
+        }
+        .tonearm-rod {
+            width: 4.5px;
+            height: 102px;
+            background: linear-gradient(90deg, #88929b, #dce3ea, #7b848d);
+            margin: -2px auto 0;
+            border-radius: 2px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        .tonearm-head {
+            width: 13px;
+            height: 20px;
+            background: linear-gradient(180deg, #ff7722, #cc3300);
+            border: 1px solid #ffaa66;
+            border-radius: 3px;
+            margin: -2px auto 0;
+            box-shadow: 0 0 10px rgba(255, 85, 0, 0.6);
+        }
+
+        .station-title {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .station-title h1 {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 1.05;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9);
+        }
+        .station-sub {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--neon-orange);
+            letter-spacing: 1.5px;
+            margin-top: 6px;
+            text-transform: uppercase;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .play-btn {
+            width: 100%;
+            max-width: 280px;
+            background: linear-gradient(180deg, #ff6a00 0%, #cc2e00 100%);
+            color: #fff;
+            border: 1px solid #ff9d52;
+            padding: 14px 24px;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 18px rgba(255, 85, 0, 0.45);
+            transition: transform 0.15s, filter 0.2s;
+        }
+        .play-btn:active {
+            transform: scale(0.98);
+        }
+
+        .volume-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding: 8px 14px;
+            background: rgba(10, 10, 10, 0.65);
+            border: 1px solid #2a2a2a;
+            border-radius: 5px;
+        }
+        .volume-box span {
+            font-size: 13px;
+            color: var(--neon-orange);
+            font-weight: 700;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            max-width: 220px;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--neon-orange);
+            cursor: pointer;
+            box-shadow: 0 0 8px var(--neon-orange);
+        }
+
+        .tracks-panel {
+            background: rgba(10, 10, 10, 0.88);
+            border: 1px solid #2e2e2e;
+            border-radius: 5px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .track-box {
+            border-left: 3px solid #444;
+            padding-left: 12px;
+        }
+        .track-box.now {
+            border-left-color: var(--neon-orange);
+            background: rgba(255, 85, 0, 0.08);
+            padding: 9px 12px;
+            border-radius: 0 4px 4px 0;
+        }
+        .track-box.next {
+            border-left-color: var(--neon-green);
+        }
+
+        .track-label {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+        .now .track-label { color: var(--neon-orange); }
+        .next .track-label { color: var(--neon-green); }
+        .prev .track-label { color: var(--text-muted); }
+
+        .track-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f5f5f5;
+            word-break: break-word;
+        }
+        .prev .track-name {
+            font-size: 13px;
+            color: #aaaaaa;
+        }
+
+        .footer {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 85, 0, 0.35);
+            text-align: center;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #e0e0e0;
+            text-transform: uppercase;
+        }
+        .footer a {
+            color: var(--neon-orange);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(255, 85, 0, 0.6);
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.25; }
+        }
+        @keyframes equalize {
+            0% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1.15); }
+            100% { transform: scaleY(0.5); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bunker-frame" id="playerContainer">
+    <div class="rivet tl"></div>
+    <div class="rivet tr"></div>
+    <div class="rivet bl"></div>
+    <div class="rivet br"></div>
+
+    <div class="inner-border">
+        <div class="top-bar">
+            <div class="live-badge">
+                <span class="live-dot"></span> ON AIR • LIVE
+            </div>
+            <div class="location-tag">ВОРОНЕЖ • 100% РУССКИЙ РОК</div>
+        </div>
+
+        <div class="turntable-section">
+            <div class="eq eq-left">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="vinyl-wrapper" onclick="togglePlay()">
+                <div class="vinyl">
+                    <div class="rad-label">
+                        <svg width="54" height="54" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="10" fill="#111"/>
+                            <path d="M50 50 L30 15 A40 40 0 0 1 70 15 Z" fill="#111"/>
+                            <path d="M50 50 L85 50 A40 40 0 0 1 65 85 Z" fill="#111"/>
+                            <path d="M50 50 L35 85 A40 40 0 0 1 15 50 Z" fill="#111"/>
+                            <circle cx="50" cy="50" r="14" fill="none" stroke="#ff6600" stroke-width="3.5"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="tonearm">
+                    <div class="tonearm-base"></div>
+                    <div class="tonearm-rod"></div>
+                    <div class="tonearm-head"></div>
+                </div>
+            </div>
+
+            <div class="eq eq-right">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <div class="station-title">
+            <h1>БУНКЕР 36</h1>
+            <div class="station-sub">MK-IV REACTOR • РОК-РАДИО ВОРОНЕЖА</div>
+        </div>
+
+        <div class="controls">
+            <button class="play-btn" id="playBtn" onclick="togglePlay()">▶ ВКЛЮЧИТЬ ЭФИР</button>
+        </div>
+
+        <div class="volume-box">
+            <span>🔊</span>
+            <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.9" oninput="setVolume(this.value)">
+        </div>
+
+        <div class="tracks-panel">
+            <div class="track-box now">
+                <div class="track-label">🔥 Сейчас играет</div>
+                <div class="track-name" id="nowPlaying">Загрузка эфира...</div>
+            </div>
+
+            <div class="track-box next">
+                <div class="track-label">⏭ Следующий трек</div>
+                <div class="track-name" id="nextTrack">Ожидается...</div>
+            </div>
+
+            <div class="track-box prev">
+                <div class="track-label">⏮ Играло ранее</div>
+                <div class="track-name" id="prevTrack">Загрузка истории...</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            ПРЯМОЙ ЭФИР 24/7 • <a href="https://vk.ru/club232186268" target="_blank">ПРИСЫЛАЙ ТРЕКИ В ЛС</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const STATION_LOGIN = "bunker36fm";
+    const STREAMS = [
+        `https://listen1.myradio24.com/${STATION_LOGIN}`,
+        `https://listen1.myradio24.com:9000/${STATION_LOGIN}`,
+        `http://listen1.myradio24.com:9000/${STATION_LOGIN}`,
+        `https://myradio24.org/${STATION_LOGIN}`
+    ];
+    const apiUrl = `https://myradio24.com/users/${STATION_LOGIN}/status.json`;
+
+    const audio = new Audio();
+    audio.preload = "none";
+    audio.volume = 0.9;
+
+    const container = document.getElementById('playerContainer');
+    const playBtn = document.getElementById('playBtn');
+    let isPlaying = false;
+    let streamIndex = 0;
+
+    function setVolume(val) {
+        audio.volume = val;
+    }
+
+    function tryPlayStream(index) {
+        if (index >= STREAMS.length) {
+            playBtn.innerHTML = '▶ ВКЛЮЧИТЬ ЭФИР';
+            alert("Не удалось подключиться к потоку. Проверьте, запущено ли вещание в панели MyRadio24.");
+            return;
+        }
+        audio.src = STREAMS[index] + "?t=" + Date.now();
+        audio.play().then(() => {
+            container.classList.add('playing');
+            playBtn.innerHTML = '❚❚ ПАУЗА ЭФИРА';
+            isPlaying = true;
+            streamIndex = index;
+        }).catch(() => {
+            tryPlayStream(index + 1);
+        });
+    }
+
+    function togglePlay() {
+        if (!isPlaying) {
+            playBtn.innerHTML = '⏳ ПОДКЛЮЧЕНИЕ...';
+            tryPlayStream(0);
+        } else {
+            audio.pause();
+            audio.src = "";
+            container.classList.remove('playing');
+            playBtn.innerHTML = '▶ ВКЛЮЧИТЬ ЭФИР';
+            isPlaying = false;
+        }
+    }
+
+    async function updateTracks() {
+        try {
+            const response = await fetch(apiUrl + "?_=" + Date.now());
+            const data = await response.json();
+
+            if (data.song) {
+                document.getElementById('nowPlaying').textContent = data.song;
+            }
+            if (data.nextsongs && data.nextsongs.length > 0) {
+                document.getElementById('nextTrack').textContent = data.nextsongs[0];
+            } else {
+                document.getElementById('nextTrack').textContent = "Автодиджей Бункер 36";
+            }
+            if (data.songs && data.songs.length > 1) {
+                const prev = data.songs[1];
+                document.getElementById('prevTrack').textContent = typeof prev === 'object' ? prev.song : prev;
+            }
+        } catch (e) {
+            console.log("Ошибка загрузки треков:", e);
+        }
+    }
+
+    updateTracks();
+    setInterval(updateTracks, 10000);
+</script>
+
+</body>
+</html>
