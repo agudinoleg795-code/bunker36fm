@@ -515,12 +515,12 @@
 <script>
     const STATION_LOGIN = "bunker36fm";
     const STREAMS = [
-        `https://listen1.myradio24.com/${STATION_LOGIN}`,
-        `https://listen1.myradio24.com:9000/${STATION_LOGIN}`,
-        `http://listen1.myradio24.com:9000/${STATION_LOGIN}`,
-        `https://myradio24.org/${STATION_LOGIN}`
+        `https://myradio24.com{STATION_LOGIN}`,
+        `https://myradio24.com{STATION_LOGIN}`,
+        `http://myradio24.com{STATION_LOGIN}`,
+        `https://myradio24.org{STATION_LOGIN}`
     ];
-    const apiUrl = `https://myradio24.com/users/${STATION_LOGIN}/status.json`;
+    const apiUrl = `https://myradio24.com{STATION_LOGIN}/status.json`;
 
     const audio = new Audio();
     audio.preload = "none";
@@ -547,6 +547,7 @@
             playBtn.innerHTML = '❚❚ ПАУЗА ЭФИРА';
             isPlaying = true;
             streamIndex = index;
+            updateTracks();
         }).catch(() => {
             tryPlayStream(index + 1);
         });
@@ -565,22 +566,43 @@
         }
     }
 
+    function extractTrackName(item) {
+        if (!item) return "";
+        if (typeof item === 'string') return item;
+        if (typeof item === 'object') {
+            if (item.song) return item.song;
+            if (item.title && item.artist) return `${item.artist} - ${item.title}`;
+            if (item.title) return item.title;
+            if (item.name) return item.name;
+        }
+        return "";
+    }
+
     async function updateTracks() {
         try {
-            const response = await fetch(apiUrl + "?_=" + Date.now());
+            const response = await fetch(apiUrl + "?_=" + Date.now(), {
+                cache: "no-store"
+            });
             const data = await response.json();
 
-            if (data.song) {
-                document.getElementById('nowPlaying').textContent = data.song;
+            const currentSong = extractTrackName(data.song);
+            if (currentSong) {
+                document.getElementById('nowPlaying').textContent = currentSong;
             }
-            if (data.nextsongs && data.nextsongs.length > 0) {
-                document.getElementById('nextTrack').textContent = data.nextsongs[0];
-            } else {
-                document.getElementById('nextTrack').textContent = "Автодиджей Бункер 36";
+
+            let nextSong = "";
+            if (Array.isArray(data.nextsongs) && data.nextsongs.length > 0) {
+                nextSong = extractTrackName(data.nextsongs[0]);
+            } else if (data.nextsong) {
+                nextSong = extractTrackName(data.nextsong);
             }
-            if (data.songs && data.songs.length > 1) {
-                const prev = data.songs[1];
-                document.getElementById('prevTrack').textContent = typeof prev === 'object' ? prev.song : prev;
+            document.getElementById('nextTrack').textContent = nextSong || "Автодиджей Бункер 36";
+
+            if (Array.isArray(data.songs) && data.songs.length > 1) {
+                const prevSong = extractTrackName(data.songs[1]);
+                if (prevSong) {
+                    document.getElementById('prevTrack').textContent = prevSong;
+                }
             }
         } catch (e) {
             console.log("Ошибка загрузки треков:", e);
@@ -588,8 +610,9 @@
     }
 
     updateTracks();
-    setInterval(updateTracks, 10000);
+    setInterval(updateTracks, 8000);
 </script>
 
 </body>
-</html>
+    </html>
+    
