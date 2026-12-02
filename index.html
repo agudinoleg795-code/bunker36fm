@@ -513,13 +513,14 @@
 </div>
 
 <script>
-    const STATION_LOGIN = "bunker36fm";
-    const STREAMS = [
-        `https://myradio24.com{STATION_LOGIN}`,
-        `https://myradio24.com{STATION_LOGIN}`,
-        `http://myradio24.com{STATION_LOGIN}`,
-        `https://myradio24.org{STATION_LOGIN}`
+                    const STATION_LOGIN = "bunker36fm";
+        const STREAMS = [
+            "https://listen1.myradio24.com/bunker36fm,
+            "https://myradio24.com",
+            "https://myradio24.org"
     ];
+
+
     const apiUrl = `https://myradio24.com{STATION_LOGIN}/status.json`;
 
     const audio = new Audio();
