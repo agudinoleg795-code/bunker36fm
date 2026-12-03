@@ -9,289 +9,73 @@
 <meta name="apple-mobile-web-app-title" content="БУНКЕР 36">
 <title>БУНКЕР 36 • Рок-радио Воронежа</title>
 <style>
-:root{
-  --o:#ff6a00;
-  --amber:#ff9e2c;
-  --rust:#59270e;
-  --g:#00e676;
-}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{
-  background:radial-gradient(circle at 50% 25%, #1d1510 0%, #090807 75%, #040404 100%);
-  color:#f5ebe0;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  min-height:100vh;
-  padding:12px;
-}
-.frame{
-  position:relative;
-  width:100%;
-  max-width:440px;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(168, 72, 20, 0.35) 0%, transparent 32%),
-    radial-gradient(circle at 88% 42%, rgba(145, 58, 16, 0.3) 0%, transparent 35%),
-    radial-gradient(circle at 15% 88%, rgba(155, 65, 18, 0.35) 0%, transparent 38%),
-    radial-gradient(circle at 85% 92%, rgba(130, 50, 12, 0.3) 0%, transparent 30%),
-    repeating-linear-gradient(135deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 6px),
-    linear-gradient(180deg, #1f1b18 0%, #141210 50%, #1a1512 100%);
-  border:2px solid #4d2a15;
-  box-shadow:
-    0 18px 50px rgba(0,0,0,0.95),
-    0 0 35px rgba(255, 106, 0, 0.14),
-    inset 0 0 25px rgba(0,0,0,0.9),
-    inset 0 1px 0 rgba(255, 180, 110, 0.15);
-  padding:16px 12px;
-  border-radius:10px;
-}
-.inner{
-  border:1px solid rgba(217, 107, 39, 0.35);
-  background:linear-gradient(180deg, rgba(12,11,10,0.72) 0%, rgba(18,15,13,0.82) 100%);
-  box-shadow:inset 0 0 18px rgba(0,0,0,0.85);
-  padding:16px 14px;
-  position:relative;
-  border-radius:6px;
-}
-.rv{
-  position:absolute;
-  width:15px;
-  height:15px;
-  background:radial-gradient(circle at 35% 35%, #5c534b 0%, #2a2420 55%, #110e0c 100%);
-  border:1px solid #14100d;
-  border-radius:50%;
-  box-shadow:0 2px 5px rgba(0,0,0,0.95), inset 0 1px 1px rgba(255,210,170,0.25);
-  z-index:5;
-}
-.rv::after{
-  content:'';
-  position:absolute;
-  top:50%;left:20%;right:20%;height:1.5px;
-  background:rgba(0,0,0,0.7);
-  transform:rotate(-35deg);
-}
-.tl{top:6px;left:6px}.tr{top:6px;right:6px}.bl{bottom:6px;left:6px}.br{bottom:6px;right:6px}
-
-.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;gap:6px}
-.badges{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
-.live{
-  display:inline-flex;align-items:center;gap:6px;
-  border:1px solid rgba(0,230,118,0.65);
-  padding:4px 9px;border-radius:4px;
-  font-size:10px;font-weight:800;letter-spacing:.6px;
-  color:var(--g);
-  background:linear-gradient(180deg, rgba(0,45,22,0.75), rgba(0,25,12,0.85));
-  box-shadow:inset 0 0 8px rgba(0,230,118,0.15), 0 2px 6px rgba(0,0,0,0.6);
-  white-space:nowrap;
-}
-.rad-m{
-  display:inline-flex;align-items:center;gap:5px;
-  border:1px solid rgba(255, 125, 30, 0.55);
-  padding:4px 9px;border-radius:4px;
-  font-size:10px;font-weight:800;letter-spacing:.6px;
-  color:#ffaa44;
-  background:linear-gradient(180deg, rgba(50,24,10,0.8), rgba(28,13,5,0.9));
-  box-shadow:inset 0 0 8px rgba(255,106,0,0.15), 0 2px 6px rgba(0,0,0,0.6);
-  font-variant-numeric:tabular-nums;
-  transition:all .12s ease;
-}
-.rad-m.hot{
-  border-color:#ff9e2c;
-  color:#fff;
-  background:linear-gradient(180deg, rgba(180,65,10,0.85), rgba(110,35,5,0.9));
-  box-shadow:0 0 14px rgba(255,106,0,0.65);
-}
+:root{--o:#ff7b1c;--amber:#ff9e2c;--g:#25d366}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
+body{background:radial-gradient(circle at 50% 25%,#161816 0%,#070807 75%,#030403 100%);color:#e8dfd3;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:12px}
+.frame{position:relative;width:100%;max-width:420px;background:radial-gradient(circle at 12% 8%,rgba(168,72,20,.35) 0%,transparent 32%),radial-gradient(circle at 88% 42%,rgba(145,58,16,.3) 0%,transparent 35%),radial-gradient(circle at 15% 88%,rgba(155,65,18,.35) 0%,transparent 38%),radial-gradient(circle at 85% 92%,rgba(130,50,12,.3) 0%,transparent 30%),repeating-linear-gradient(135deg,rgba(255,255,255,.015) 0px,rgba(255,255,255,.015) 2px,transparent 2px,transparent 6px),linear-gradient(180deg,#242825 0%,#141715 50%,#1c1f1c 100%);border:2px solid #3c423e;box-shadow:0 22px 55px rgba(0,0,0,.95),0 0 35px rgba(255,115,20,.14),inset 0 0 25px rgba(0,0,0,.9),inset 0 1px 1px rgba(255,255,255,.15);padding:14px;border-radius:24px}
+.inner{border:1.5px solid #090a09;background:radial-gradient(circle at 50% 30%,rgba(255,115,0,.12) 0%,transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0px,rgba(255,255,255,.014) 1px,transparent 1px,transparent 3px),linear-gradient(180deg,#0c0e0d 0%,#121513 100%);box-shadow:inset 0 0 24px rgba(0,0,0,.95);padding:16px 14px 14px;position:relative;border-radius:14px;overflow:hidden}
+.rv{position:absolute;width:15px;height:15px;background:radial-gradient(circle at 35% 35%,#5c635e 0%,#242926 55%,#101211 100%);border:1px solid #141615;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.95),inset 0 1px 1px rgba(255,255,255,.22);z-index:5}
+.rv::after{content:'';position:absolute;top:50%;left:20%;right:20%;height:1.5px;background:rgba(0,0,0,.75);transform:rotate(-35deg)}
+.tl{top:9px;left:9px}.tr{top:9px;right:9px}.bl{bottom:9px;left:9px}.br{bottom:9px;right:9px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:6px}
+.badges{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.live{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(37,211,102,.55);padding:4px 11px;border-radius:20px;font-size:10.5px;font-weight:800;letter-spacing:.5px;color:var(--g);background:linear-gradient(180deg,rgba(12,32,20,.85),rgba(8,20,13,.92));box-shadow:inset 0 0 8px rgba(37,211,102,.15),0 2px 6px rgba(0,0,0,.6);white-space:nowrap}
+.rad-m{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,123,28,.55);padding:4px 11px;border-radius:20px;font-size:10.5px;font-weight:800;letter-spacing:.5px;color:#ff9e3b;background:linear-gradient(180deg,rgba(42,20,9,.88),rgba(24,11,4,.95));box-shadow:inset 0 0 8px rgba(255,123,28,.18),0 2px 6px rgba(0,0,0,.6);font-variant-numeric:tabular-nums;transition:all .12s ease}
+.rad-m.hot{border-color:#ffaa44;color:#fff;background:linear-gradient(180deg,rgba(185,68,12,.9),rgba(115,38,6,.95));box-shadow:0 0 15px rgba(255,115,20,.7)}
 .dot{width:7px;height:7px;background:var(--g);border-radius:50%;box-shadow:0 0 8px var(--g);animation:bl 1.5s infinite}
-.loc{
-  font-size:10.5px;font-weight:800;letter-spacing:.7px;
-  color:#ff9436;
-  text-shadow:0 1px 4px #000, 0 0 10px rgba(255,106,0,0.3);
-  text-align:right;line-height:1.3;
-}
-
-.deck{display:flex;justify-content:center;align-items:center;position:relative;margin:8px 0 20px;height:220px}
+.loc{font-size:10.5px;font-weight:800;letter-spacing:.7px;color:#ff8f2b;text-shadow:0 1px 4px #000,0 0 10px rgba(255,115,20,.35);text-align:right;line-height:1.35}
+.deck{display:flex;justify-content:center;align-items:center;position:relative;margin:4px 0 12px;height:224px}
 .eq{position:absolute;display:flex;align-items:center;gap:3.5px;height:68px}
 .eql{left:2px}.eqr{right:2px;bottom:2px;z-index:3}
-.eq span{
-  width:4px;height:12px;
-  background:linear-gradient(180deg, #ffbe55 0%, #ff6a00 65%, #b33600 100%);
-  border-radius:2px;
-  box-shadow:0 0 8px rgba(255,120,20,0.6);
-  transition:height .07s ease-out;
-}
+.eq span{width:3.5px;height:12px;background:linear-gradient(180deg,#ffbe55 0%,#ff7b1c 65%,#b33600 100%);border-radius:2px;box-shadow:0 0 8px rgba(255,123,28,.65);transition:height .07s ease-out}
 .fallback .eq span{animation:eq .65s infinite alternate}
 .fallback .eq span:nth-child(2n){animation-delay:.2s}.fallback .eq span:nth-child(3n){animation-delay:.35s}
-
-.vinyl{
-  width:210px;height:210px;border-radius:50%;
-  background:
-    conic-gradient(from 40deg, transparent 0, rgba(255,190,120,0.12) 22deg, transparent 50deg, transparent 180deg, rgba(255,170,100,0.09) 205deg, transparent 235deg),
-    repeating-radial-gradient(circle, #0b0a09 0, #0b0a09 3px, #1a1715 4px, #0d0c0b 5px);
-  border:3.5px solid #d96b1f;
-  box-shadow:
-    0 14px 34px #000,
-    0 0 24px rgba(255, 115, 20, 0.4),
-    inset 0 0 18px rgba(0,0,0,0.95);
-  display:flex;justify-content:center;align-items:center;
-  cursor:pointer;z-index:2;
-  transition:box-shadow .08s ease;
-}
+.pitch-decor{position:absolute;right:6px;top:82px;width:3px;height:44px;background:#2d2219;border-radius:2px;pointer-events:none}
+.pitch-decor::after{content:'';position:absolute;top:12px;left:-5px;width:13px;height:4px;background:#ff8c2b;box-shadow:0 0 8px #ff7b1c;border-radius:1px}
+.vinyl{width:210px;height:210px;border-radius:50%;background:conic-gradient(from 40deg,transparent 0,rgba(255,190,120,.12) 22deg,transparent 50deg,transparent 180deg,rgba(255,170,100,.09) 205deg,transparent 235deg),repeating-radial-gradient(circle,#0b0a09 0,#0b0a09 3px,#1a1715 4px,#0d0c0b 5px);border:3.5px solid #e06d1b;box-shadow:0 14px 34px #000,0 0 26px rgba(255,115,20,.42),inset 0 0 18px rgba(0,0,0,.95);display:flex;justify-content:center;align-items:center;cursor:pointer;z-index:2;transition:box-shadow .08s ease}
 .playing .vinyl{animation:sp 5.5s linear infinite}
-
-.rad{
-  width:78px;height:78px;border-radius:50%;
-  background:
-    radial-gradient(circle at 30% 30%, rgba(255,220,130,0.45) 0%, transparent 45%),
-    radial-gradient(circle at 70% 75%, rgba(60,20,5,0.65) 0%, transparent 50%),
-    radial-gradient(circle at 40% 40%, #ff9d2e 0%, #d95b00 60%, #7a2800 100%);
-  border:3px solid #1f1610;
-  display:flex;justify-content:center;align-items:center;
-  box-shadow:0 0 18px rgba(255,120,20,0.55), inset 0 0 12px rgba(20,8,0,0.85);
-}
-.rad svg{width:54px;height:54px;fill:#17100b;filter:drop-shadow(0 1px 1px rgba(255,190,110,0.35))}
-
-.arm{position:absolute;top:0;right:14px;width:28px;height:136px;transform-origin:14px 14px;transform:rotate(-16deg);transition:transform .55s ease;pointer-events:none;z-index:4}
+.rad{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,220,130,.45) 0%,transparent 45%),radial-gradient(circle at 70% 75%,rgba(60,20,5,.65) 0%,transparent 50%),radial-gradient(circle at 40% 40%,#ff9d2e 0%,#d95b00 60%,#7a2800 100%);border:3px solid #1f1610;display:flex;justify-content:center;align-items:center;box-shadow:0 0 18px rgba(255,120,20,.55),inset 0 0 12px rgba(20,8,0,.85)}
+.rad svg{width:52px;height:52px;fill:#17100b;filter:drop-shadow(0 1px 1px rgba(255,190,110,.35))}
+.arm{position:absolute;top:-2px;right:16px;width:28px;height:136px;transform-origin:14px 14px;transform:rotate(-16deg);transition:transform .55s ease;pointer-events:none;z-index:4}
 .playing .arm{transform:rotate(17deg)}
-.arm-b{
-  width:28px;height:28px;
-  background:radial-gradient(circle at 35% 35%, #5c5349 0%, #241f1b 65%, #110e0c 100%);
-  border:2px solid #6b5847;
-  border-radius:50%;
-  box-shadow:0 5px 12px #000, inset 0 1px 2px rgba(255,210,160,0.3);
-}
-.arm-r{
-  width:5.5px;height:96px;
-  background:linear-gradient(90deg, #4a423b, #a89b8e, #3d352e);
-  margin:-2px auto 0;
-  border-radius:2px;
-  box-shadow:2px 3px 6px rgba(0,0,0,0.8);
-}
-.arm-h{
-  width:14px;height:20px;
-  background:linear-gradient(180deg, #ff8c24 0%, #b84400 100%);
-  border:1px solid #4a1c00;
-  margin:-2px auto 0;
-  border-radius:2px;
-  box-shadow:0 0 10px rgba(255,115,20,0.75), 0 3px 6px #000;
-}
-
-.title{
-  text-align:center;
-  font-size:36px;font-weight:900;letter-spacing:2.5px;
-  color:#f2e4d5;
-  text-shadow:0 3px 10px #000, 0 0 18px rgba(255, 130, 30, 0.25);
-  margin-bottom:4px;
-}
-.sub{
-  text-align:center;
-  font-size:11.5px;font-weight:800;
-  color:#ff9436;
-  text-shadow:0 1px 4px #000;
-  letter-spacing:1.4px;line-height:1.35;
-  margin-bottom:18px;
-}
-
-.btn{
-  width:100%;padding:15px;
-  background:
-    radial-gradient(circle at 15% 50%, rgba(255,160,50,0.25) 0%, transparent 45%),
-    radial-gradient(circle at 85% 50%, rgba(120,35,5,0.5) 0%, transparent 45%),
-    linear-gradient(180deg, #c9520e 0%, #8f3206 52%, #632003 100%);
-  border:1.5px solid #ff8c2b;
-  border-radius:6px;
-  color:#fff6eb;
-  font-size:15px;font-weight:900;letter-spacing:1.5px;
-  text-shadow:0 2px 4px rgba(0,0,0,0.85);
-  cursor:pointer;
-  box-shadow:
-    0 6px 22px rgba(255, 100, 10, 0.35),
-    0 4px 10px #000,
-    inset 0 1px 1px rgba(255, 210, 150, 0.45),
-    inset 0 -2px 6px rgba(30, 10, 0, 0.8);
-  margin-bottom:14px;
-  transition:transform .1s ease, box-shadow .15s ease;
-}
-.btn:active{transform:scale(.98);box-shadow:0 2px 10px rgba(255,100,10,0.3), inset 0 2px 6px #000}
-
-.vol{
-  display:flex;align-items:center;gap:10px;
-  background:linear-gradient(180deg, rgba(24,20,17,0.9), rgba(14,12,10,0.95));
-  border:1px solid #4a2c18;
-  box-shadow:inset 0 2px 6px rgba(0,0,0,0.85), 0 2px 6px rgba(0,0,0,0.5);
-  padding:9px 12px;border-radius:6px;margin-bottom:14px;
-}
-.vol input{-webkit-appearance:none;width:100%;height:5px;background:#2b221c;border-radius:3px;outline:none;box-shadow:inset 0 1px 3px #000}
-.vol input::-webkit-slider-thumb{
-  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%, #ffb85c, #d95b00 70%, #6e2600);
-  border:1.5px solid #2b1405;
-  cursor:pointer;box-shadow:0 0 10px rgba(255,120,20,0.8), 0 2px 4px #000;
-}
-.tmr{
-  background:linear-gradient(180deg, rgba(65,30,12,0.85), rgba(35,16,6,0.95));
-  border:1px solid rgba(255, 130, 40, 0.5);
-  color:#ffaa4c;
-  font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:4px;
-  white-space:nowrap;cursor:pointer;
-  box-shadow:inset 0 1px 0 rgba(255,180,110,0.2);
-}
-.tmr.on{background:linear-gradient(180deg, #e66000, #a33b00);color:#fff;border-color:#ff9e2c}
-
-.box{
-  background:
-    radial-gradient(circle at 95% 15%, rgba(140, 55, 15, 0.22) 0%, transparent 45%),
-    linear-gradient(180deg, rgba(20,17,15,0.92), rgba(12,10,9,0.96));
-  border:1px solid #422716;
-  border-left:3.5px solid #ff7b1c;
-  box-shadow:inset 0 0 12px rgba(0,0,0,0.8), 0 3px 8px rgba(0,0,0,0.6);
-  border-radius:6px;padding:10px 12px;margin-bottom:12px;
-}
-.lbl{font-size:10.5px;font-weight:800;color:#ff8e33;letter-spacing:.9px;text-transform:uppercase;margin-bottom:4px}
-.now{font-size:14px;font-weight:700;color:#fff5eb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nxt{font-size:12px;color:#c7b8a8;margin-top:8px;padding-top:8px;border-top:1px dashed #3d281a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hist{list-style:none;margin-top:4px;font-size:11.5px;color:#b8a898}
-.hist li{padding:3px 0;border-bottom:1px solid #241a13;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hist li:last-child{border:none}
-
-.row{display:flex;gap:8px;margin-bottom:8px}
-.vk{
-  flex:1;display:flex;justify-content:center;align-items:center;
-  padding:12px 8px;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(160,65,20,0.28) 0%, transparent 50%),
-    linear-gradient(180deg, #29211b 0%, #171310 100%);
-  border:1px solid #6e3b1c;
-  border-radius:6px;
-  color:#ff9c42;
-  text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.8px;
-  text-shadow:0 1px 3px #000;
-  box-shadow:0 3px 8px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,180,120,0.18);
-  cursor:pointer;
-}
-.vk:active{background:#332419;transform:scale(.99)}
-
-.inst{
-  display:none;width:100%;padding:11px;
-  background:linear-gradient(180deg, rgba(0,70,35,0.6), rgba(0,40,20,0.8));
-  border:1px solid var(--g);border-radius:6px;color:var(--g);
-  font-size:12px;font-weight:800;letter-spacing:.8px;cursor:pointer;margin-bottom:6px;
-}
-.st{text-align:center;font-size:11px;color:#8c7d70;margin-top:6px}
-
+.arm-b{width:28px;height:28px;background:radial-gradient(circle at 35% 35%,#5c5349 0%,#241f1b 65%,#110e0c 100%);border:2px solid #6b5847;border-radius:50%;box-shadow:0 5px 12px #000,inset 0 1px 2px rgba(255,210,160,.3)}
+.arm-r{width:5.5px;height:96px;background:linear-gradient(90deg,#4a423b,#a89b8e,#3d352e);margin:-2px auto 0;border-radius:2px;box-shadow:2px 3px 6px rgba(0,0,0,.8)}
+.arm-h{width:14px;height:20px;background:linear-gradient(180deg,#ff8c24 0%,#b84400 100%);border:1px solid #4a1c00;margin:-2px auto 0;border-radius:2px;box-shadow:0 0 10px rgba(255,115,20,.75),0 3px 6px #000}
+.title{text-align:center;font-size:35px;font-weight:900;letter-spacing:2px;background:linear-gradient(180deg,#ede5d8 0%,#a89f93 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 5px rgba(0,0,0,.95));margin-bottom:3px}
+.sub{text-align:center;font-size:11px;font-weight:800;color:#ff8f2b;text-shadow:0 1px 4px #000,0 0 8px rgba(255,115,20,.3);letter-spacing:1.2px;line-height:1.35;margin-bottom:14px}
+.btn{width:100%;padding:15px;background:radial-gradient(circle at 50% 50%,rgba(255,140,35,.32) 0%,rgba(55,22,5,.94) 100%);border:2px solid #ff8c2b;border-radius:10px;color:#f7ede0;font-size:16px;font-weight:900;letter-spacing:1.5px;text-shadow:0 2px 4px rgba(0,0,0,.9);cursor:pointer;box-shadow:0 0 20px rgba(255,115,20,.35),0 4px 10px #000,inset 0 0 14px rgba(255,130,30,.45);margin-bottom:12px;transition:transform .1s ease,box-shadow .15s ease}
+.btn:hover{box-shadow:0 0 26px rgba(255,123,28,.55),inset 0 0 18px rgba(255,130,30,.6)}
+.btn:active{transform:scale(.985)}
+.vol{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,rgba(20,22,20,.92),rgba(13,15,14,.96));border:1px solid #3a2b20;box-shadow:inset 0 2px 6px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.5);padding:8px 12px;border-radius:8px;margin-bottom:11px}
+.vol input{-webkit-appearance:none;width:100%;height:5px;background:#272b29;border-radius:3px;outline:none;box-shadow:inset 0 1px 3px #000}
+.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#ff9d3b 35%,#3d1d08 75%);border:2px solid #ff8c2b;cursor:pointer;box-shadow:0 0 10px rgba(255,123,28,.85),0 2px 4px #000}
+.tmr{background:linear-gradient(180deg,rgba(36,24,16,.95),rgba(20,14,10,.98));border:1px solid rgba(255,130,40,.45);color:#e8d3be;font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:6px;white-space:nowrap;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,180,110,.15)}
+.tmr.on{background:linear-gradient(180deg,#e66000,#a33b00);color:#fff;border-color:#ff9e2c}
+.box{background:linear-gradient(180deg,rgba(15,18,16,.92),rgba(11,13,12,.96));border:1px solid #2b302d;border-left:3px solid #ff7b1c;border-radius:8px;padding:10px 12px;margin-bottom:10px;box-shadow:inset 0 1px 4px rgba(0,0,0,.75)}
+.lbl{font-size:10px;font-weight:800;letter-spacing:.8px;color:#ff8f2b;margin-bottom:4px}
+.now{font-size:14px;font-weight:700;color:#f2ede4;line-height:1.3;word-break:break-word}
+.nxt{font-size:11.5px;color:#8e9691;margin-top:6px}
+.hist{list-style:none;font-size:12px;color:#a6ada9;line-height:1.45}
+.hist li{padding:1px 0;border-bottom:1px solid rgba(255,255,255,.03)}
+.hist li:last-child{border-bottom:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.vk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;background:linear-gradient(180deg,#211d1a 0%,#131110 100%);border:1px solid #593822;border-radius:8px;color:#dfc8b2;text-decoration:none;font-size:11.5px;font-weight:800;letter-spacing:.6px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,190,130,.12),0 3px 8px rgba(0,0,0,.6);transition:border-color .15s,color .15s}
+.vk:hover{border-color:#ff8c2b;color:#fff}
+  .inst{display:none;width:100%;margin-top:10px;padding:10px;background:linear-gradient(180deg,#243329 0%,#141f18 100%);border:1px solid rgba(37,211,102,.55);border-radius:8px;color:#25d366;font-size:11px;font-weight:800;letter-spacing:.7px;cursor:pointer}
+.st{text-align:center;font-size:11px;color:#7a807c;margin-top:11px;letter-spacing:.3px}
 @keyframes sp{100%{transform:rotate(360deg)}}
-@keyframes bl{50%{opacity:.3}}
-@keyframes eq{0%{height:12px}100%{height:56px}}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes eq{0%{height:10px}100%{height:44px}}
 </style>
 </head>
 <body>
 <div class="frame" id="player">
+  <div class="rv tl"></div><div class="rv tr"></div><div class="rv bl"></div><div class="rv br"></div>
   <div class="inner">
-    <span class="rv tl"></span><span class="rv tr"></span>
-    <span class="rv bl"></span><span class="rv br"></span>
     <div class="top">
       <div class="badges">
-        <div class="live"><span class="dot"></span>ON AIR • LIVE • 🎧 <span id="ls">0</span></div>
-        <div class="rad-m" id="dosim">☢ ФОН: <span id="radVal">12</span> мкР/ч</div>
+        <div class="live"><span class="dot"></span><span>ON AIR • LIVE • 🎧 <span id="ls">0</span></span></div>
+        <div class="rad-m" id="dosim"><span>☢ ФОН: <span id="radVal">14</span> мкР/ч</span></div>
       </div>
       <div class="loc">ВОРОНЕЖ • 100%<br>РУССКИЙ РОК</div>
     </div>
@@ -299,19 +83,20 @@ body{
       <div class="eq eql" id="eql"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="vinyl" id="vinyl" onclick="togglePlay()">
         <div class="rad">
-          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="10"/><path d="M50 50 L27 10 A46 46 0 0 1 73 10 Z"/><path d="M50 50 L96 50 A46 46 0 0 1 73 90 Z"/><path d="M50 50 L27 90 A46 46 0 0 1 4 50 Z"/></svg>
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="10"/><path d="M50 35 A15 15 0 0 1 63 42.5 L84 30 A40 40 0 0 0 16 30 L37 42.5 A15 15 0 0 1 50 35 Z"/><path d="M63 57.5 A15 15 0 0 1 50 65 L50 90 A40 40 0 0 0 84 70 L63 57.5 Z"/><path d="M37 57.5 L16 70 A40 40 0 0 0 50 90 L50 65 A15 15 0 0 1 37 57.5 Z"/></svg>
         </div>
       </div>
       <div class="arm"><div class="arm-b"></div><div class="arm-r"></div><div class="arm-h"></div></div>
+      <div class="pitch-decor"></div>
       <div class="eq eqr" id="eqr"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     </div>
     <div class="title">БУНКЕР 36</div>
     <div class="sub">MK-IV REACTOR • РОК-РАДИО<br>ВОРОНЕЖА</div>
     <button class="btn" id="playBtn" onclick="togglePlay()">► ВКЛЮЧИТЬ ЭФИР</button>
     <div class="vol">
-      <span>🔊</span>
+      <span style="color:#8f9691">🔊</span>
       <input type="range" min="0" max="1" step="0.01" value="0.85" oninput="setVol(this.value)">
-      <button class="tmr" id="tmrBtn" type="button" onclick="cycleTimer()">⏲ Сон: Выкл</button>
+      <button class="tmr" id="tmrBtn" type="button" onclick="cycleTimer()"><span style="color:#ff8c2b">☢</span> Сон: Выкл</button>
     </div>
     <div class="box">
       <div class="lbl">🔥 СЕЙЧАС ИГРАЕТ</div>
@@ -324,7 +109,7 @@ body{
     </div>
     <div class="row">
       <a class="vk" href="https://vk.ru" target="_blank" rel="noopener">ГРУППА ВК ↗</a>
-      <button class="vk" type="button" onclick="shareRadio()">ПОДЕЛИТЬСЯ 📤</button>
+      <button class="vk" type="button" onclick="shareRadio()"><span>ПОДЕЛИТЬСЯ</span><span style="color:#ff8c2b;font-size:13px;line-height:1">↪</span></button>
     </div>
     <button class="inst" id="instBtn" type="button" onclick="installApp()">📲 УСТАНОВИТЬ ПРИЛОЖЕНИЕ</button>
     <div class="st" id="status">Готов к запуску эфира</div>
@@ -336,90 +121,49 @@ const ST="bunker36fm",au=document.getElementById("radio"),pl=document.getElement
 const barsL=document.querySelectorAll("#eql span"),barsR=document.querySelectorAll("#eqr span"),radVal=document.getElementById("radVal"),dosim=document.getElementById("dosim"),vinyl=document.getElementById("vinyl");
 let on=false,sleepLeft=0,sleepIv=null,defPrompt=null,actx=null,analyser=null,dataArr=null,rafId=null;
 const steps=[0,15,30,45,60];let stepIdx=0;
-
 function initAudioViz(){
   if(actx)return;
-  try{
-    const AC=window.AudioContext||window.webkitAudioContext;
-    actx=new AC();
-    const src=actx.createMediaElementSource(au);
-    analyser=actx.createAnalyser();
-    analyser.fftSize=64;
-    src.connect(analyser);
-    analyser.connect(actx.destination);
-    dataArr=new Uint8Array(analyser.frequencyBinCount);
-  }catch(e){pl.classList.add("fallback");}
+  try{const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();const src=actx.createMediaElementSource(au);analyser=actx.createAnalyser();analyser.fftSize=64;src.connect(analyser);analyser.connect(actx.destination);dataArr=new Uint8Array(analyser.frequencyBinCount);}catch(e){pl.classList.add("fallback");}
 }
-
 function renderViz(){
   if(!on)return;
   if(analyser&&dataArr){
-    analyser.getByteFrequencyData(dataArr);
-    let bass=0;
-    for(let i=0;i<7;i++){
-      const v=dataArr[i*2]||0;
-      if(i<3)bass+=v;
-      const h=Math.max(10,Math.round((v/255)*62));
-      barsL[i].style.height=h+"px";
-      barsR[6-i].style.height=Math.max(10,Math.round(h*0.85))+"px";
-    }
-    const bAvg=bass/3;
-    const rad=Math.round(36+(bAvg/255)*34);
-    radVal.textContent=rad;
-    dosim.classList.toggle("hot",rad>52);
+    analyser.getByteFrequencyData(dataArr);let bass=0;
+    for(let i=0;i<7;i++){const v=dataArr[i*2]||0;if(i<3)bass+=v;const h=Math.max(10,Math.round((v/255)*62));barsL[i].style.height=h+"px";barsR[6-i].style.height=Math.max(10,Math.round(h*0.85))+"px";}
+    const bAvg=bass/3,rad=Math.round(36+(bAvg/255)*34);radVal.textContent=rad;dosim.classList.toggle("hot",rad>52);
     vinyl.style.boxShadow=`0 14px 34px #000, 0 0 ${18+Math.round((bAvg/255)*28)}px rgba(255,115,20,${(0.38+(bAvg/255)*0.5).toFixed(2)})`;
   }
   rafId=requestAnimationFrame(renderViz);
 }
-
 function stopRadio(msg){
-  au.pause();au.src="";on=false;cancelAnimationFrame(rafId);
-  pl.classList.remove("playing","fallback");
-  barsL.forEach(b=>b.style.height="12px");barsR.forEach(b=>b.style.height="12px");
-  vinyl.style.boxShadow="";radVal.textContent="12";dosim.classList.remove("hot");
+  au.pause();au.src="";on=false;cancelAnimationFrame(rafId);pl.classList.remove("playing","fallback");
+  barsL.forEach(b=>b.style.height="12px");barsR.forEach(b=>b.style.height="12px");vinyl.style.boxShadow="";radVal.textContent="14";dosim.classList.remove("hot");
   bt.textContent="► ВКЛЮЧИТЬ ЭФИР";st.textContent=msg||"Эфир остановлен";
 }
-
 function togglePlay(){
   if(!on){
-    initAudioViz();
-    if(actx&&actx.state==="suspended")actx.resume();
-    st.textContent="Подключение к бункеру...";
+    initAudioViz();if(actx&&actx.state==="suspended")actx.resume();st.textContent="Подключение к бункеру...";
     au.src="https://myradio24.org"+ST+"?t="+Date.now();
-    au.play().then(()=>{
-      on=true;pl.classList.add("playing");bt.textContent="❚❚ ВЫКЛЮЧИТЬ ЭФИР";st.textContent="В эфире • Поток активен";
-      radVal.textContent="36";renderViz();
-    }).catch(()=>{st.textContent="Ошибка потока (проверьте оплату MyRadio24)";});
+    au.play().then(()=>{on=true;pl.classList.add("playing");bt.textContent="❚❚ ВЫКЛЮЧИТЬ ЭФИР";st.textContent="В эфире • Поток активен";radVal.textContent="36";renderViz();}).catch(()=>{st.textContent="Ошибка потока (проверьте оплату MyRadio24)";});
   }else stopRadio();
 }
 function setVol(v){au.volume=v}
-
 function cycleTimer(){
-  stepIdx=(stepIdx+1)%steps.length;
-  sleepLeft=steps[stepIdx];
-  clearInterval(sleepIv);
-  const tb=document.getElementById("tmrBtn");
-  if(!sleepLeft){tb.textContent="⏲ Сон: Выкл";tb.classList.remove("on");return;}
-  tb.textContent="⏲ "+sleepLeft+" мин";tb.classList.add("on");
-  sleepIv=setInterval(()=>{
-    sleepLeft--;
-    if(sleepLeft<=0){clearInterval(sleepIv);stepIdx=0;tb.textContent="⏲ Сон: Выкл";tb.classList.remove("on");if(on)stopRadio("Выключено по таймеру сна");}
-    else tb.textContent="⏲ "+sleepLeft+" мин";
-  },60000);
+  stepIdx=(stepIdx+1)%steps.length;sleepLeft=steps[stepIdx];clearInterval(sleepIv);const tb=document.getElementById("tmrBtn");
+  if(!sleepLeft){tb.innerHTML='<span style="color:#ff8c2b">☢</span> Сон: Выкл';tb.classList.remove("on");return;}
+  tb.innerHTML='☢ '+sleepLeft+' мин';tb.classList.add("on");
+  sleepIv=setInterval(()=>{sleepLeft--;if(sleepLeft<=0){clearInterval(sleepIv);stepIdx=0;tb.innerHTML='<span style="color:#ff8c2b">☢</span> Сон: Выкл';tb.classList.remove("on");if(on)stopRadio("Выключено по таймеру сна");}else tb.innerHTML='☢ '+sleepLeft+' мин';},60000);
 }
-
 function shareRadio(){
   const u=location.origin+location.pathname;
   if(navigator.share)navigator.share({title:"БУНКЕР 36 • Рок-радио Воронежа",text:"Слушай 100% русский рок из Воронежа!",url:u});
   else{navigator.clipboard&&navigator.clipboard.writeText(u);st.textContent="Ссылка на радио скопирована!";}
 }
-
 const iconSvg=`data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#14110f"/><circle cx="256" cy="256" r="190" fill="#ff7b1c"/><circle cx="256" cy="256" r="34" fill="#14110f"/><path d="M256 256 L175 116 A162 162 0 0 1 337 116 Z" fill="#14110f"/><path d="M256 256 L418 256 A162 162 0 0 1 337 396 Z" fill="#14110f"/><path d="M256 256 L175 396 A162 162 0 0 1 94 256 Z" fill="#14110f"/></svg>')}`;
 const mf={name:"БУНКЕР 36 • Рок-радио Воронежа",short_name:"БУНКЕР 36",start_url:location.href,display:"standalone",background_color:"#090807",theme_color:"#d95300",icons:[{src:iconSvg,sizes:"512x512",type:"image/svg+xml"}]};
 const lnk=document.createElement("link");lnk.rel="manifest";lnk.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(mf));document.head.appendChild(lnk);
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();defPrompt=e;document.getElementById("instBtn").style.display="block";});
 function installApp(){if(defPrompt){defPrompt.prompt();defPrompt.userChoice.then(()=>{document.getElementById("instBtn").style.display="none";defPrompt=null;});}}
-
 async function upd(){
   try{
     const r=await fetch("https://myradio24.com"+ST+"/status.json?t="+Date.now()),d=await r.json();
@@ -428,9 +172,7 @@ async function upd(){
     document.getElementById("ls").textContent=d.listeners??d.clients??0;
     const nx=d.nextsong||(d.nextsongs&&d.nextsongs[0]&&(d.nextsongs[0].song||d.nextsongs[0]));
     document.getElementById("nextPlaying").textContent=nx?"⏭ Далее: "+nx:"⏭ Далее: по расписанию эфира";
-    if(Array.isArray(d.songs)&&d.songs.length){
-      document.getElementById("historyList").innerHTML=d.songs.slice(0,5).map(s=>`<li>${s.time?s.time+" • ":""}${typeof s==="string"?s:(s.song||s.title||"")}</li>`).join("");
-    }
+    if(Array.isArray(d.songs)&&d.songs.length){document.getElementById("historyList").innerHTML=d.songs.slice(0,5).map(s=>`<li>${s.time?s.time+" • ":""}${typeof s==="string"?s:(s.song||s.title||"")}</li>`).join("");}
     if("mediaSession"in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:song,artist:"БУНКЕР 36 • Воронеж"});}
   }catch(e){document.getElementById("nowPlaying").textContent="Бункер 36 FM — Прямой эфир";}
 }
@@ -438,5 +180,3 @@ upd();setInterval(upd,10000);
 </script>
 </body>
 </html>
-  
-  
