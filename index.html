@@ -8,16 +8,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="БУНКЕР 36">
 <title>БУНКЕР 36 • Рок-радио Воронежа</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com/css2?family=Russo+One&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--o:#ff7b1c;--amber:#ffa336;--g:#29e06c;--steel:#232824}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Montserrat','Arial',sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
 body{background:#070807;color:#e8dfd3;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:8px}
 .frame{position:relative;width:100%;max-width:415px;background:radial-gradient(circle at 4% 12%,rgba(130,52,14,.52),transparent 30%),radial-gradient(circle at 96% 24%,rgba(120,46,12,.45),transparent 34%),radial-gradient(circle at 6% 88%,rgba(135,54,15,.48),transparent 36%),radial-gradient(circle at 94% 92%,rgba(125,48,12,.42),transparent 32%),linear-gradient(180deg,#252a26,#171b18 45%,#1e231f);border:3px solid #383e3a;box-shadow:0 28px 80px rgba(0,0,0,.95),inset 0 0 26px rgba(0,0,0,.9),inset 0 1px 1px rgba(255,255,255,.12);padding:15px;border-radius:16px;overflow:hidden}
 .frame::before{content:'';position:absolute;inset:0;border-radius:14px;background:repeating-linear-gradient(52deg,transparent 0,transparent 24px,rgba(255,255,255,.016) 24px,rgba(255,255,255,.016) 25px),repeating-linear-gradient(-43deg,transparent 0,transparent 38px,rgba(0,0,0,.18) 38px,rgba(0,0,0,.18) 39px);pointer-events:none;z-index:1}
-.frame::after{content:'';position:absolute;inset:0;border-radius:14px;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://w3.org id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");pointer-events:none;z-index:1}
 .rv{position:absolute;width:19px;height:19px;background:radial-gradient(circle at 32% 28%,#8a908c,#4e5450 24%,#282c29 58%,#121413);border:2px solid #161917;border-radius:50%;box-shadow:0 4px 10px rgba(0,0,0,.92),inset 0 1.5px 2px rgba(255,255,255,.28);z-index:8}
 .rv::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#636965,#242825)}
 .rv::after{content:'';position:absolute;top:50%;left:15%;right:15%;height:2px;background:rgba(0,0,0,.8);transform:rotate(-32deg)}
@@ -62,6 +61,19 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 .box{position:relative;background:linear-gradient(180deg,#121513,#0b0d0c);border:1.5px solid #2c251d;border-left:3.5px solid #ff7b1c;border-radius:9px;padding:9px 11px;margin-bottom:9px;box-shadow:inset 0 2px 8px #000,0 2px 6px rgba(0,0,0,.6)}
 .lbl{font-size:9.5px;font-weight:900;letter-spacing:.8px;color:#ff8c24;margin-bottom:4px;text-transform:uppercase}
 .now{font-size:13.5px;font-weight:800;color:#fff4e8;line-height:1.3;word-break:break-word}
+.now .art{color:#ffaa44;display:block;font-size:12px;font-weight:800;margin-bottom:1px}
+.now .trk{color:#ffffff;display:block;font-size:14px;font-weight:900}
+.nxt{font-size:11px;color:#a89f94;margin-top:5px;padding-top:5px;border-top:1px dashed #2a241e;line-height:1.3}
+.hist{list-style:none;font-size:11px;color:#b8afa4;display:flex;flex-direction:column;gap:3.5px;max-height:84px;overflow-y:auto}
+.hist li{line-height:1.25;border-bottom:1px solid rgba(255,255,255,.04);padding-bottom:2.5px}
+.hist li:last-child{border-bottom:none;padding-bottom:0}
+.row{display:flex;gap:8px;margin-top:2px}
+.vk{flex:1;display:flex;justify-content:center;align-items:center;gap:6px;text-decoration:none;background:linear-gradient(180deg,#1f2320,#131614);border:1.5px solid #3b3329;color:#e8dfd3;font-size:10.5px;font-weight:800;letter-spacing:.5px;padding:10px 8px;border-radius:8px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 8px #000}
+.vk:active{transform:scale(.98)}
+.inst{display:none;width:100%;margin-top:8px;background:linear-gradient(180deg,#241910,#150e08);border:1.5px solid #8a4814;color:#ffbe78;font-size:10.5px;font-weight:800;padding:9px;border-radius:8px;cursor:pointer}
+.st{text-align:center;font-size:10px;color:#7a756e;margin-top:8px;font-weight:600;letter-spacing:.3px}
+</style>
+</head>
 <body>
 <div class="frame" id="player">
   <div class="rv tl"></div><div class="rv tr"></div><div class="rv bl"></div><div class="rv br"></div>
@@ -136,7 +148,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
   </div>
 </div>
 <audio id="radio" preload="none" crossorigin="anonymous"></audio>
-  <script>
+<script>
 const ST="bunker36fm",au=document.getElementById("radio"),pl=document.getElementById("player"),bt=document.getElementById("playBtn"),st=document.getElementById("status");
 const barsL=document.querySelectorAll("#eql span"),barsR=document.querySelectorAll("#eqr span"),radVal=document.getElementById("radVal"),dosim=document.getElementById("dosim"),vinyl=document.getElementById("vinyl");
 let on=false,sleepLeft=0,sleepIv=null,defPrompt=null,actx=null,analyser=null,dataArr=null,rafId=null;
@@ -191,7 +203,7 @@ function togglePlay(){
     initAudioViz();
     if(actx&&actx.state==="suspended")actx.resume();
     st.textContent="Подключение к бункеру...";
-    au.src="https://myradio24.org"+ST+"?t="+Date.now();
+    au.src="https://myradio24.org/"+ST+"?t="+Date.now();
     au.volume=document.getElementById("volRange").value;
     au.play().then(()=>{
       on=true;pl.classList.add("playing");
@@ -272,11 +284,11 @@ function renderTrack(song){
 }
 
 async function fetchStatus(){
-  const api="https://myradio24.com"+ST+"/status.json?t="+Date.now();
+  const api="https://myradio24.com/users/"+ST+"/status.json?t="+Date.now();
   const urls=[
     api,
-    "https://allorigins.win"+encodeURIComponent(api),
-    "https://corsproxy.io?"+encodeURIComponent(api)
+    "https://api.allorigins.win/raw?url="+encodeURIComponent(api),
+    "https://corsproxy.io/?"+encodeURIComponent(api)
   ];
   for(const u of urls){
     try{
@@ -329,4 +341,3 @@ setInterval(upd,10000);
 </script>
 </body>
 </html>
-  
