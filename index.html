@@ -2,343 +2,608 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#141715">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="БУНКЕР 36">
-<title>БУНКЕР 36 • Рок-радио Воронежа</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>БУНКЕР 36 — Рок из-под земли</title>
+<link href="https://fonts.googleapis.com/css2?family=Stalinist+One&family=Russo+One&family=Jura:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--o:#ff7b1c;--amber:#ffa336;--g:#29e06c;--steel:#232824}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Montserrat','Arial',sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
-body{background:#070807;color:#e8dfd3;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:8px}
-.frame{position:relative;width:100%;max-width:415px;background:radial-gradient(circle at 4% 12%,rgba(130,52,14,.52),transparent 30%),radial-gradient(circle at 96% 24%,rgba(120,46,12,.45),transparent 34%),radial-gradient(circle at 6% 88%,rgba(135,54,15,.48),transparent 36%),radial-gradient(circle at 94% 92%,rgba(125,48,12,.42),transparent 32%),linear-gradient(180deg,#252a26,#171b18 45%,#1e231f);border:3px solid #383e3a;box-shadow:0 28px 80px rgba(0,0,0,.95),inset 0 0 26px rgba(0,0,0,.9),inset 0 1px 1px rgba(255,255,255,.12);padding:15px;border-radius:16px;overflow:hidden}
-.frame::before{content:'';position:absolute;inset:0;border-radius:14px;background:repeating-linear-gradient(52deg,transparent 0,transparent 24px,rgba(255,255,255,.016) 24px,rgba(255,255,255,.016) 25px),repeating-linear-gradient(-43deg,transparent 0,transparent 38px,rgba(0,0,0,.18) 38px,rgba(0,0,0,.18) 39px);pointer-events:none;z-index:1}
-.frame::after{content:'';position:absolute;inset:0;border-radius:14px;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");pointer-events:none;z-index:1}
-.rv{position:absolute;width:19px;height:19px;background:radial-gradient(circle at 32% 28%,#8a908c,#4e5450 24%,#282c29 58%,#121413);border:2px solid #161917;border-radius:50%;box-shadow:0 4px 10px rgba(0,0,0,.92),inset 0 1.5px 2px rgba(255,255,255,.28);z-index:8}
-.rv::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#636965,#242825)}
-.rv::after{content:'';position:absolute;top:50%;left:15%;right:15%;height:2px;background:rgba(0,0,0,.8);transform:rotate(-32deg)}
-.tl{top:7px;left:7px}.tr{top:7px;right:7px}.bl{bottom:7px;left:7px}.br{bottom:7px;right:7px}
-.inner{position:relative;z-index:2;border:2px solid #2b241b;background:radial-gradient(circle at 50% 24%,rgba(255,115,0,.19),transparent 56%),repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0,rgba(255,255,255,.014) 1px,transparent 1px,transparent 3px),linear-gradient(180deg,#0b0d0c,#101311);box-shadow:inset 0 0 36px #000,inset 0 0 10px rgba(255,100,0,.07);padding:13px 12px 11px;border-radius:10px;overflow:hidden}
-.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;gap:6px}
-.badges{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
-.live{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(41,224,108,.55);padding:4px 10px;border-radius:18px;font-size:10px;font-weight:800;letter-spacing:.5px;color:var(--g);background:linear-gradient(180deg,#0d2517,#07140e);box-shadow:inset 0 0 10px rgba(41,224,108,.2),0 2px 6px #000;white-space:nowrap}
-.rad-m{display:inline-flex;align-items:center;gap:5px;border:1.5px solid rgba(255,123,28,.65);padding:4px 10px;border-radius:18px;font-size:10px;font-weight:800;letter-spacing:.5px;color:var(--amber);background:linear-gradient(180deg,#2d1709,#160b04);box-shadow:inset 0 0 10px rgba(255,123,28,.22),0 2px 6px #000;font-variant-numeric:tabular-nums;white-space:nowrap;transition:all .15s ease}
-.rad-m.hot{border-color:#ffcc66;color:#fff;background:linear-gradient(180deg,#c8480c,#782606);box-shadow:0 0 18px rgba(255,115,20,.85)}
-.dot{width:7px;height:7px;background:var(--g);border-radius:50%;box-shadow:0 0 9px var(--g);animation:bl 1.5s infinite}
-@keyframes bl{0%,100%{opacity:1}50%{opacity:.35}}
-.loc{font-size:9px;font-weight:900;letter-spacing:.5px;color:#ff942e;text-shadow:0 1px 5px #000,0 0 12px rgba(255,115,20,.45);text-align:right;line-height:1.35;white-space:nowrap;flex-shrink:0}
-.deck{display:flex;justify-content:center;align-items:center;position:relative;margin:2px 0 8px;height:224px}
-.eq{position:absolute;display:flex;align-items:center;gap:4px;height:72px}
-.eql{left:2px;top:50%;transform:translateY(-50%);flex-direction:column;gap:6px}
-.eqr{right:2px;bottom:6px;flex-direction:row;gap:4px;z-index:3}
-.eq span{width:4px;height:14px;background:linear-gradient(180deg,#ffd070,#ff7b1c 55%,#a02e00);border-radius:2px;box-shadow:0 0 10px rgba(255,123,28,.8);transition:height .07s ease-out}
-.eql span{width:5px;height:18px;border-radius:3px}
-.fallback .eq span{animation:eq .65s infinite alternate}
-.fallback .eq span:nth-child(2n){animation-delay:.2s}
-.fallback .eq span:nth-child(3n){animation-delay:.35s}
-@keyframes eq{from{height:10px}to{height:38px}}
-.pitch-decor{position:absolute;right:6px;top:76px;width:4px;height:48px;background:#2c2216;border-radius:2px;pointer-events:none}
-.pitch-decor::after{content:'';position:absolute;top:14px;left:-6px;width:16px;height:5px;background:#ff942e;box-shadow:0 0 10px #ff7b1c;border-radius:1.5px}
-.vinyl{width:206px;height:206px;border-radius:50%;background:conic-gradient(from 32deg,transparent,rgba(255,200,130,.18) 18deg,transparent 46deg,transparent 178deg,rgba(255,180,110,.14) 202deg,transparent 238deg),repeating-radial-gradient(circle,#090807 0,#090807 1.8px,#1b1816 2.5px,#0d0c0b 3.8px,#141211 4.2px,#0a0908 5.5px);border:3px solid #d46212;box-shadow:0 16px 40px rgba(0,0,0,.95),0 0 32px rgba(255,115,20,.48),0 0 60px rgba(255,115,20,.2),inset 0 0 26px #000;display:flex;justify-content:center;align-items:center;cursor:pointer;z-index:2;transition:box-shadow .1s ease}
-.playing .vinyl{animation:sp 5s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-.rad{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 32% 32%,rgba(255,225,140,.55),transparent 42%),radial-gradient(circle at 45% 45%,#ffaa38,#dd5c00 58%,#722400);border:3px solid #1e1510;display:flex;justify-content:center;align-items:center;box-shadow:0 0 24px rgba(255,120,20,.7),inset 0 0 14px rgba(20,8,0,.9)}
-.rad svg{width:54px;height:54px;fill:#140e09}
-.arm-svg{position:absolute;top:-10px;right:-4px;width:116px;height:178px;transform-origin:84px 34px;transform:rotate(-15deg);transition:transform .55s cubic-bezier(.4,0,.2,1);pointer-events:none;z-index:4;filter:drop-shadow(0 8px 14px rgba(0,0,0,.92))}
-.playing .arm-svg{transform:rotate(13deg)}
-.title{font-family:'Russo One','Impact',sans-serif;text-align:center;font-size:32px;letter-spacing:2px;line-height:1.05;margin-bottom:3px;white-space:nowrap;background:linear-gradient(180deg,#ece3d7,#b0a698 45%,#7a7268);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 4px 5px #000)}
-.sub{text-align:center;font-size:10px;font-weight:900;color:#ff942e;text-shadow:0 1px 5px #000,0 0 12px rgba(255,115,20,.45);letter-spacing:1px;line-height:1.35;margin-bottom:12px;white-space:nowrap}
-.btn{font-family:'Russo One','Impact',sans-serif;width:100%;padding:14px 10px;background:repeating-linear-gradient(28deg,transparent 0,transparent 18px,rgba(255,255,255,.025) 18px,rgba(255,255,255,.025) 19px),radial-gradient(circle at 12% 22%,rgba(110,40,10,.78),transparent 38%),radial-gradient(circle at 88% 78%,rgba(100,35,8,.78),transparent 42%),radial-gradient(circle at 50% 50%,rgba(255,135,30,.45),rgba(48,18,4,.97));border:2.5px solid #ff942e;border-radius:10px;color:#fff3e6;font-size:16px;letter-spacing:1.2px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.85),0 0 18px rgba(255,115,20,.32),inset 0 0 14px rgba(255,120,20,.35);text-shadow:0 2px 4px #000;transition:transform .1s ease,box-shadow .15s ease}
-.btn:active{transform:scale(.985)}
-.vol{display:flex;align-items:center;gap:8px;margin:10px 0;background:linear-gradient(180deg,#161917,#0e100f);border:1.5px solid #2b2722;padding:7px 9px;border-radius:9px;box-shadow:inset 0 2px 6px #000}
-input[type=range]{-webkit-appearance:none;flex:1;min-width:0;height:6px;border-radius:4px;background:linear-gradient(90deg,#ff8c24 85%,#2e2825 85%);outline:none;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd494,#ff7b1c 60%,#8f3200);border:2px solid #1a120b;box-shadow:0 0 10px rgba(255,123,28,.85)}
-.tmr{background:linear-gradient(180deg,#1e1b18,#12100e);border:1.5px solid #3a3026;color:#d6cdc2;font-size:10px;font-weight:800;padding:5px 7px;border-radius:7px;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.tmr.on{border-color:#ff8c24;color:#ffbe73;box-shadow:0 0 10px rgba(255,123,28,.3)}
-.box{position:relative;background:linear-gradient(180deg,#121513,#0b0d0c);border:1.5px solid #2c251d;border-left:3.5px solid #ff7b1c;border-radius:9px;padding:9px 11px;margin-bottom:9px;box-shadow:inset 0 2px 8px #000,0 2px 6px rgba(0,0,0,.6)}
-.lbl{font-size:9.5px;font-weight:900;letter-spacing:.8px;color:#ff8c24;margin-bottom:4px;text-transform:uppercase}
-.now{font-size:13.5px;font-weight:800;color:#fff4e8;line-height:1.3;word-break:break-word}
-.now .art{color:#ffaa44;display:block;font-size:12px;font-weight:800;margin-bottom:1px}
-.now .trk{color:#ffffff;display:block;font-size:14px;font-weight:900}
-.nxt{font-size:11px;color:#a89f94;margin-top:5px;padding-top:5px;border-top:1px dashed #2a241e;line-height:1.3}
-.hist{list-style:none;font-size:11px;color:#b8afa4;display:flex;flex-direction:column;gap:3.5px;max-height:84px;overflow-y:auto}
-.hist li{line-height:1.25;border-bottom:1px solid rgba(255,255,255,.04);padding-bottom:2.5px}
-.hist li:last-child{border-bottom:none;padding-bottom:0}
-.row{display:flex;gap:8px;margin-top:2px}
-.vk{flex:1;display:flex;justify-content:center;align-items:center;gap:6px;text-decoration:none;background:linear-gradient(180deg,#1f2320,#131614);border:1.5px solid #3b3329;color:#e8dfd3;font-size:10.5px;font-weight:800;letter-spacing:.5px;padding:10px 8px;border-radius:8px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 8px #000}
-.vk:active{transform:scale(.98)}
-.inst{display:none;width:100%;margin-top:8px;background:linear-gradient(180deg,#241910,#150e08);border:1.5px solid #8a4814;color:#ffbe78;font-size:10.5px;font-weight:800;padding:9px;border-radius:8px;cursor:pointer}
-.st{text-align:center;font-size:10px;color:#7a756e;margin-top:8px;font-weight:600;letter-spacing:.3px}
+:root{
+  --bg:#070707; --panel:#101010cc; --panel2:#141412e6;
+  --bone:#e8e0cf; --dim:#9a927f; --faint:#5c564a;
+  --amber:#f5a623; --amber2:#ffb84d; --red:#ff4a1f; --red2:#e63b12;
+  --brass:#c9a35a; --edge:#3a3122;
+  --fire1:#ffd37a; --fire2:#ff9a3c; --fire3:#ff5a1f;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--bone);
+  font-family:'Jura',monospace;
+  min-height:100vh; overflow-x:hidden; max-width:100vw;
+}
+::selection{background:var(--amber);color:#000}
+img,svg,canvas{max-width:100%}
+
+/* ===== БУНКЕР-КОРИДОР (фон) ===== */
+.bunker{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.b-walls{position:absolute;inset:0;
+  background:
+    radial-gradient(120% 60% at 50% 68%, rgba(255,140,40,.14), transparent 60%),
+    linear-gradient(180deg,#0a0908 0%,#070707 55%,#050505 100%);
+}
+.b-tunnel{position:absolute;left:50%;top:12%;width:min(1200px,160vw);height:88%;
+  transform:translateX(-50%);perspective:900px;perspective-origin:50% 30%}
+.b-ring{position:absolute;left:50%;bottom:0;width:78vw;max-width:900px;height:86%;
+  transform-origin:50% 100%;border:2px solid #2a241a;border-bottom:none;
+  border-radius:6px 6px 0 0;
+  background:linear-gradient(180deg,rgba(30,25,16,.0),rgba(24,19,12,.5) 70%,rgba(12,10,7,.9));
+  box-shadow:inset 0 0 40px rgba(0,0,0,.8)}
+.b-ring::before,.b-ring::after{content:'';position:absolute;bottom:0;width:14%;height:70%;
+  background:repeating-linear-gradient(180deg,#1c1812 0 14px,#241e15 14px 28px);
+  border:1px solid #332a1c;opacity:.85}
+.b-ring::before{left:-2px;transform:skewX(-4deg)}
+.b-ring::after{right:-2px;transform:skewX(4deg)}
+.b-pipe{position:absolute;left:0;right:0;top:0;height:12%;
+  background:repeating-linear-gradient(90deg,transparent 0 60px,#2b2317 60px 66px,#1a150d 66px 72px);
+  border-bottom:2px solid #332a1c;opacity:.9}
+.b-lamp{position:absolute;top:9%;width:44px;height:10px;border-radius:3px;
+  background:linear-gradient(90deg,#5b3d14,var(--amber),#5b3d14);
+  box-shadow:0 0 26px 6px rgba(245,166,35,.35);animation:lampFlicker 4.2s infinite}
+.b-lamp.l1{left:14%;animation-delay:.2s}.b-lamp.l2{left:46%;animation-delay:1.4s}
+.b-lamp.l3{left:78%;animation-delay:2.6s}
+@keyframes lampFlicker{0%,100%{opacity:.9}6%{opacity:.25}9%{opacity:.85}52%{opacity:.7}55%{opacity:.3}58%{opacity:.9}}
+.b-glowend{position:absolute;left:50%;bottom:14%;width:34%;height:34%;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,150,40,.28),rgba(255,110,20,.10) 55%,transparent 75%);
+  filter:blur(6px);animation:glowBreath 7s ease-in-out infinite}
+@keyframes glowBreath{0%,100%{opacity:.75}50%{opacity:1}}
+.b-grain{position:absolute;inset:-50%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  animation:grain 1.1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(3%,3%)}}
+.b-vign{position:absolute;inset:0;background:radial-gradient(130% 100% at 50% 42%,transparent 42%,rgba(0,0,0,.72) 100%)}
+.scanlines{position:absolute;inset:0;opacity:.10;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.8) 3px 4px)}
+.hazard{position:fixed;top:0;left:0;right:0;height:8px;z-index:5;
+  background:repeating-linear-gradient(-45deg,#b98a1e 0 22px,#0a0a0a 22px 44px)}
+
+/* ===== ОБЩАЯ СЕТКА ===== */
+.wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 14px 40px;width:100%}
+
+/* ШАПКА */
+header{padding-top:26px;text-align:center;min-width:0}
+.stamp{display:inline-block;font-size:11px;letter-spacing:.28em;color:var(--dim);
+  border:1px solid var(--edge);padding:5px 14px;transform:rotate(-1.2deg);
+  background:#0d0c0acc;text-transform:uppercase}
+h1{font-family:'Stalinist One',cursive;font-weight:400;
+  font-size:clamp(30px,10.5vw,86px);
+  color:var(--bone);line-height:1.04;margin:10px 0 2px;
+  white-space:nowrap;letter-spacing:.01em;max-width:100%;
+  display:inline-block;vertical-align:top;
+  text-shadow:0 2px 0 #000,0 6px 22px rgba(0,0,0,.9)}
+h1 .metal{color:#f2ead6;
+  text-shadow:0 2px 0 #000,0 6px 22px rgba(0,0,0,.9),0 -1px 0 rgba(255,255,255,.25),inset 0 0 18px rgba(0,0,0,.4)}
+h1 .num{color:#ffb84d;
+  text-shadow:0 2px 0 #000,0 6px 22px rgba(0,0,0,.9),0 0 16px rgba(255,110,20,.75),0 0 40px rgba(255,120,30,.4)}
+.slogan{font-size:13px;letter-spacing:.34em;color:var(--dim);text-transform:uppercase}
+.slogan b{color:var(--amber);font-weight:600}
+@media (max-width:420px){.slogan{font-size:10px;letter-spacing:.22em}}
+
+/* МЕНЮ одной строкой */
+nav{display:flex;gap:8px;justify-content:center;margin:18px 0 14px}
+nav a{flex:1;max-width:150px;text-align:center;text-decoration:none;
+  font-family:'Russo One',sans-serif;font-size:13px;letter-spacing:.14em;color:var(--bone);
+  padding:11px 4px;background:linear-gradient(180deg,#191712,#0e0d0b);
+  border:1px solid #332a1c;border-bottom:2px solid #332a1c;
+  clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
+  transition:.2s}
+nav a:hover,nav a:active{color:var(--amber2);border-bottom-color:var(--amber);
+  box-shadow:0 4px 14px -6px rgba(245,166,35,.5);transform:translateY(-1px)}
+
+/* СЕКЦИИ */
+section{margin:0 0 26px}
+.s-head{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.s-head span{font-family:'Russo One',sans-serif;font-size:14px;letter-spacing:.3em;color:var(--dim);white-space:nowrap}
+.s-head i{flex:1;height:1px;background:linear-gradient(90deg,var(--edge),transparent)}
+
+.panel{position:relative;background:var(--panel2);border:1px solid #2c261b;
+  padding:18px 16px;backdrop-filter:blur(3px);max-width:100%;overflow:hidden}
+.panel::before,.panel::after{content:'';position:absolute;width:14px;height:14px;border:2px solid var(--brass);opacity:.5}
+.panel::before{top:-1px;left:-1px;border-right:none;border-bottom:none}
+.panel::after{bottom:-1px;right:-1px;border-left:none;border-top:none}
+
+/* ===== ЭФИР ===== */
+.live-row{display:flex;align-items:center;gap:10px;font-family:'Russo One',sans-serif;
+  font-size:13px;letter-spacing:.2em;color:var(--red2)}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--red);
+  box-shadow:0 0 10px 3px rgba(255,74,31,.7);animation:pulse 1.4s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.np-title{font-size:24px;font-weight:600;margin:8px 0 2px;color:var(--bone);
+  text-shadow:0 0 18px rgba(255,150,40,.18);word-break:break-word}
+.np-artist{font-size:14px;color:var(--dim);letter-spacing:.06em}
+
+/* ВИНИЛ */
+.vinyl-zone{display:flex;align-items:center;gap:14px;margin:16px 0 6px}
+.turntable{position:relative;width:min(230px,58vw);aspect-ratio:1;flex-shrink:0;
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 46%,#1c1c1c 0%,#0d0d0d 58%,#070707 100%);
+  box-shadow:0 0 0 1px #2e2a20,0 14px 40px -10px #000,inset 0 0 60px rgba(0,0,0,.85)}
+.disc{position:absolute;inset:5.5%;border-radius:50%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%,#0e0e0e 0 3px,#131311 3px 4px,#0a0a0a 4px 7px);
+  box-shadow:0 0 0 1px #26221a;
+  animation:spin 3.8s linear infinite;animation-play-state:paused}
+.disc.playing{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.label{position:absolute;inset:31%;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,#2a2016,#171209 70%);
+  box-shadow:0 0 0 2px rgba(245,166,35,.35),0 0 22px -4px rgba(255,140,30,.5);
+  display:flex;align-items:center;justify-content:center}
+.label svg{width:88%;height:88%;filter:drop-shadow(0 0 6px rgba(255,150,40,.5))}
+.label .n36{position:absolute;font-family:'Stalinist One',cursive;font-size:11px;color:var(--amber);
+  text-shadow:0 0 8px rgba(255,150,40,.8);pointer-events:none}
+.spindle{position:absolute;left:50%;top:50%;width:6%;height:6%;transform:translate(-50%,-50%);
+  border-radius:50%;background:#000;box-shadow:0 0 0 2px #4a3c22}
+.tonearm{position:absolute;right:-7%;top:6%;width:14%;height:44%;
+  transform-origin:50% 8%;transform:rotate(-18deg);transition:transform .9s ease;z-index:3}
+.tonearm.on{transform:rotate(14deg)}
+.tonearm .arm{position:absolute;left:46%;top:8%;width:8%;height:92%;
+  background:linear-gradient(180deg,#b9b3a2,#6f695a);border-radius:3px}
+.tonearm .head{position:absolute;left:30%;bottom:-2%;width:40%;height:12%;
+  background:linear-gradient(180deg,#e6dcc4,#8f8672);border-radius:2px;
+  transform:rotate(-8deg)}
+
+/* КНОПКА ПУСКА */
+.play-wrap{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:14px}
+.play-btn{width:58px;height:58px;border-radius:50%;border:1px solid #4a3c22;cursor:pointer;
+  background:radial-gradient(circle at 50% 40%,#26221a,#0d0c0a 75%);
+  color:var(--amber);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 22px -8px rgba(0,0,0,.9),inset 0 0 12px rgba(0,0,0,.7);transition:.25s}
+.play-btn svg{width:22px;height:22px;fill:var(--amber);filter:drop-shadow(0 0 6px rgba(255,160,40,.6))}
+.play-btn:hover{border-color:var(--amber)}
+.play-btn.playing{animation:halo 2.2s ease-in-out infinite}
+@keyframes halo{0%,100%{box-shadow:0 6px 22px -8px #000,0 0 18px 2px rgba(255,120,30,.25),inset 0 0 12px rgba(0,0,0,.7)}
+50%{box-shadow:0 6px 22px -8px #000,0 0 34px 8px rgba(255,120,30,.55),inset 0 0 12px rgba(0,0,0,.7)}}
+.vol-row{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%}
+.vol-label{font-size:11px;letter-spacing:.18em;color:var(--dim);white-space:nowrap;flex-shrink:0}
+input[type=range].vol{-webkit-appearance:none;appearance:none;flex:1 1 auto;min-width:0;width:100%;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,var(--amber) var(--fill,60%),#2b2721 var(--fill,60%));outline:none}
+input[type=range].vol::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,var(--amber2),var(--red2));
+  box-shadow:0 0 10px 2px rgba(255,130,30,.55);cursor:pointer}
+input[type=range].vol::-moz-range-thumb{width:16px;height:16px;border:none;border-radius:50%;
+  background:var(--amber);box-shadow:0 0 10px 2px rgba(255,130,30,.55);cursor:pointer}
+
+/* ТАЙМЕР В ЭФИРЕ */
+.ether-row{display:flex;align-items:center;gap:10px;margin-top:4px;min-width:0}
+.ether-time{font-family:'Russo One',sans-serif;font-size:13px;color:var(--amber2);letter-spacing:.08em;white-space:nowrap}
+.signal-bar{flex:1;height:3px;border-radius:2px;background:#241f16;overflow:hidden;position:relative;min-width:40px}
+.signal-bar i{position:absolute;inset:0;width:38%;
+  background:linear-gradient(90deg,transparent,var(--red),var(--amber),transparent);
+  animation:sweep 2.6s linear infinite;opacity:.85}
+@keyframes sweep{from{transform:translateX(-120%)}to{transform:translateX(340%)}}
+.status-note{font-size:12px;color:var(--faint);letter-spacing:.08em;margin-top:6px;min-height:16px}
+
+/* на узких экранах плеер — колонкой */
+@media (max-width:600px){
+  .vinyl-zone{flex-direction:column;align-items:center;gap:16px}
+  .play-wrap{width:100%;align-items:stretch}
+  .play-btn{align-self:center}
+  .vol-row,.ether-row{width:100%}
+}
+
+/* ЭКВАЛАЙЗЕР */
+.eq{margin-top:14px;border:1px solid #2c261b;background:#0a0a09;position:relative;overflow:hidden;
+  height:110px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.eq::after{content:'';position:absolute;inset:0;opacity:.35;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.7) 2px 3px)}
+.eq canvas{display:block;width:100%;height:100%}
+
+/* ИГРАЛО РАНЕЕ */
+.hist{display:flex;flex-direction:column;gap:2px}
+.hist-row{display:flex;align-items:center;gap:10px;padding:9px 2px;
+  border-bottom:1px dashed #262115;font-size:14px}
+.hist-row:last-child{border-bottom:none}
+.hist-row .time{font-family:'Russo One',sans-serif;font-size:11px;color:var(--faint);min-width:44px;flex-shrink:0}
+.hist-row .sep{color:var(--amber);font-size:12px;flex-shrink:0}
+.hist-row .name{color:var(--dim);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-row:first-child .name{color:var(--bone)}
+
+/* ДАЛЕЕ В ЭФИРЕ */
+.next-list{display:flex;flex-direction:column;gap:2px}
+.next-row{display:flex;align-items:center;gap:10px;padding:9px 2px;
+  border-bottom:1px dashed #262115;font-size:14px;color:var(--dim)}
+.next-row:last-child{border-bottom:none}
+.next-row .arr{color:var(--amber);font-size:13px;flex-shrink:0}
+.next-row .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.next-empty{font-size:13px;color:var(--faint);letter-spacing:.05em}
+
+/* ТАБЛО ОНЛАЙНА */
+.led-board{position:relative;text-align:center;padding:30px 16px 26px;overflow:hidden}
+.led-board::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.45) 3px 4px)}
+.led-num{font-family:'Stalinist One',cursive;font-size:58px;line-height:1;color:var(--amber);
+  letter-spacing:.06em;
+  text-shadow:0 0 6px rgba(255,180,70,.9),0 0 22px rgba(255,140,30,.65),0 0 60px rgba(255,110,20,.4);
+  animation:ledFlick 5s steps(1) infinite}
+.led-num.bump{animation:ledBump .5s ease}
+@keyframes ledBump{0%{transform:scale(1)}30%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes ledFlick{0%,100%{opacity:1}93%{opacity:.99}94%{opacity:.75}95%{opacity:1}}
+.led-label{margin-top:12px;font-family:'Russo One',sans-serif;font-size:12px;
+  letter-spacing:.3em;color:var(--dim);text-transform:uppercase}
+.led-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);
+  box-shadow:0 0 8px 2px rgba(255,150,40,.7);margin-right:8px;vertical-align:middle;
+  animation:pulse 1.6s infinite}
+@media (max-width:420px){.led-num{font-size:44px}.led-label{font-size:10px;letter-spacing:.2em}}
+
+/* ЖУРНАЛ */
+.journal p{font-size:14px;line-height:1.65;color:var(--dim);margin:0 0 10px}
+.journal p b{color:var(--bone);font-weight:600}
+.journal .tag{display:inline-block;font-size:11px;letter-spacing:.2em;color:var(--amber);
+  border:1px solid #4a3c22;padding:3px 10px;margin-bottom:10px}
+
+/* СВЯЗЬ */
+.vk-btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  font-family:'Russo One',sans-serif;font-size:14px;letter-spacing:.12em;color:var(--bone);
+  padding:14px 26px;background:linear-gradient(180deg,#1c1a14,#0e0d0b);
+  border:1px solid #4a3c22;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+  transition:.2s}
+.vk-btn:hover{color:var(--amber2);border-color:var(--amber);box-shadow:0 6px 20px -8px rgba(245,166,35,.6)}
+.vk-btn svg{width:20px;height:20px;fill:var(--amber)}
+.contact-note{font-size:13px;color:var(--faint);margin-top:10px;line-height:1.6}
+
+/* БЕГУЩАЯ СТРОКА */
+.marquee{position:relative;z-index:2;margin-top:10px;border-top:1px solid #2c261b;
+  border-bottom:1px solid #2c261b;background:#0b0a08;overflow:hidden;padding:9px 0}
+.marquee div{display:inline-block;white-space:nowrap;animation:mq 26s linear infinite;
+  font-size:12px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase}
+.marquee b{color:var(--amber)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+footer{text-align:center;font-size:11px;color:var(--faint);letter-spacing:.2em;padding:18px 0 6px}
+
+@media (max-width:420px){
+  .np-title{font-size:20px}
+  nav a{font-size:11px;letter-spacing:.08em}
+}
 </style>
+
 </head>
 <body>
-<div class="frame" id="player">
-  <div class="rv tl"></div><div class="rv tr"></div><div class="rv bl"></div><div class="rv br"></div>
-  <div class="inner">
-    <div class="top">
-      <div class="badges">
-        <div class="live"><span class="dot"></span><span>ON AIR • LIVE • 🎧 <span id="ls">0</span></span></div>
-        <div class="rad-m" id="dosim"><span>☢ ФОН: <span id="radVal">14</span> мкР/ч</span></div>
-      </div>
-      <div class="loc">ВОРОНЕЖ • 100%<br>РУССКИЙ РОК</div>
-    </div>
-    <div class="deck">
-      <div class="eq eql" id="eql"><span></span><span></span></div>
-      <div class="vinyl" id="vinyl" onclick="togglePlay()">
-        <div class="rad">
-          <svg viewBox="0 0 100 100" fill="#140e09">
-            <circle cx="50" cy="50" r="15"/>
-            <path d="M50 50 L32 18 A38 38 0 0 1 68 18 Z"/>
-            <path d="M50 50 L32 18 A38 38 0 0 1 68 18 Z" transform="rotate(120,50,50)"/>
-            <path d="M50 50 L32 18 A38 38 0 0 1 68 18 Z" transform="rotate(240,50,50)"/>
-          </svg>
+
+<div class="hazard"></div>
+<div class="bunker">
+  <div class="b-walls"></div>
+  <div class="b-tunnel">
+    <div class="b-ring"><div class="b-pipe"></div></div>
+    <div class="b-lamp l1"></div><div class="b-lamp l2"></div><div class="b-lamp l3"></div>
+    <div class="b-glowend"></div>
+  </div>
+  <div class="b-grain"></div>
+  <div class="scanlines"></div>
+  <div class="b-vign"></div>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <div class="stamp">EST. 1986 · Объект закрыт</div>
+    <h1 id="title36"><span class="metal">БУНКЕР</span> <span class="num">36</span></h1>
+    <div class="slogan">Рок из-под земли · <b>24/7</b></div>
+    <nav>
+      <a href="#ether">Эфир</a><a href="#journal">Журнал</a>
+      <a href="#people">Люди</a><a href="#contacts">Связь</a>
+    </nav>
+  </header>
+
+  <!-- ЭФИР -->
+  <section id="ether">
+    <div class="s-head"><span>Сейчас в эфире</span><i></i></div>
+    <div class="panel">
+      <div class="live-row"><span class="live-dot"></span>LIVE · ПРЯМОЙ ЭФИР</div>
+      <div class="np-title" id="npSong">Загрузка ротации…</div>
+      <div class="np-artist" id="npArtist">БУНКЕР 36 FM</div>
+
+      <div class="vinyl-zone">
+        <div class="turntable">
+          <div class="disc" id="disc">
+            <div class="label">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="47" fill="#120e07" stroke="#f5a623" stroke-width="2.4"/>
+                <path d="M50 50 L30.5 16.23 A39 39 0 0 1 69.5 16.23 Z" fill="#f5a623"/>
+                <path d="M50 50 L89 50 A39 39 0 0 1 69.5 83.77 Z" fill="#f5a623"/>
+                <path d="M50 50 L30.5 83.77 A39 39 0 0 1 11 50 Z" fill="#f5a623"/>
+                <circle cx="50" cy="50" r="8.5" fill="#0b0906" stroke="#f5a623" stroke-width="1.6"/>
+              </svg>
+              <span class="n36">36</span>
+            </div>
+            <div class="spindle"></div>
+          </div>
+          <div class="tonearm" id="tonearm"><div class="arm"></div><div class="head"></div></div>
+        </div>
+
+        <div class="play-wrap">
+          <button class="play-btn" id="btnPlay" aria-label="Пуск эфира">
+            <svg id="icoPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="vol-row">
+            <span class="vol-label">ГРОМКОСТЬ</span>
+            <input type="range" class="vol" id="vol" min="0" max="100" value="60">
+          </div>
+          <div class="ether-row">
+            <span class="ether-time" id="etherTime">0:00</span>
+            <div class="signal-bar"><i></i></div>
+            <span class="ether-time" style="color:var(--red)">LIVE</span>
+          </div>
         </div>
       </div>
-      <svg class="arm-svg" viewBox="0 0 120 185">
-        <defs>
-          <linearGradient id="mg" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#4a4540"/><stop offset="50%" stop-color="#b5ada4"/><stop offset="100%" stop-color="#332f2b"/>
-          </linearGradient>
-          <radialGradient id="pg" cx="45%" cy="40%">
-            <stop offset="0%" stop-color="#8a8580"/><stop offset="50%" stop-color="#4a4845"/><stop offset="100%" stop-color="#282624"/>
-          </radialGradient>
-        </defs>
-        <rect x="68" y="2" width="36" height="54" rx="7" fill="#262a28" stroke="#5e6360" stroke-width="2"/>
-        <circle cx="86" cy="30" r="21" fill="url(#pg)" stroke="#757a77" stroke-width="2"/>
-        <circle cx="86" cy="30" r="12" fill="#1a1c1b" stroke="#a69e95" stroke-width="1.5"/>
-        <circle cx="86" cy="30" r="4.5" fill="#ff8c24"/>
-        <ellipse cx="86" cy="22" rx="13" ry="5" fill="#3a3835" stroke="#555" stroke-width="1" opacity=".6"/>
-        <path d="M86 42 Q83 78 72 112 L56 142 L48 156" fill="none" stroke="url(#mg)" stroke-width="7" stroke-linecap="round"/>
-        <path d="M86 42 Q83 78 72 112 L56 142 L48 156" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2.5" stroke-linecap="round"/>
-        <g transform="translate(40,150) rotate(38)">
-          <rect x="0" y="0" width="16" height="25" rx="2" fill="#262928" stroke="#857e77" stroke-width="1.5"/>
-          <rect x="3" y="19" width="10" height="8" rx="1" fill="#ff7b1c"/>
-          <rect x="5" y="24" width="6" height="4" rx="1" fill="#e86000"/>
-        </g>
-      </svg>
-      <div class="pitch-decor"></div>
-      <div class="eq eqr" id="eqr"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+      <div class="status-note" id="statusNote">Нажми пуск — откроем гермодверь в эфир.</div>
+      <div class="eq"><canvas id="eqCanvas"></canvas></div>
     </div>
-    <div class="title">БУНКЕР 36</div>
-    <div class="sub">MK-IV REACTOR • РОК-РАДИО<br>ВОРОНЕЖА</div>
-    <button class="btn" id="playBtn" onclick="togglePlay()">► ВКЛЮЧИТЬ ЭФИР</button>
-    <div class="vol">
-      <span style="color:#9aa19c;font-size:15px;flex-shrink:0">🔊</span>
-      <input type="range" id="volRange" min="0" max="1" step="0.01" value="0.85" oninput="setVol(this)">
-      <button class="tmr" id="tmrBtn" type="button" onclick="cycleTimer()"><span style="color:#ff8c2b">☢</span> Сон: Выкл</button>
+  </section>
+
+  <!-- ДАЛЕЕ В ЭФИРЕ -->
+  <section>
+    <div class="s-head"><span>Далее в эфире</span><i></i></div>
+    <div class="panel">
+      <div class="next-list" id="nextList">
+        <div class="next-empty">Запрашиваю очередь у авто-DJ…</div>
+      </div>
     </div>
-    <div class="box">
-      <div class="lbl">🔥 СЕЙЧАС ИГРАЕТ</div>
-      <div class="now" id="nowPlaying">Бункер 36 FM — Прямой эфир</div>
-      <div class="nxt" id="nextPlaying">⏭ Далее: уточняем плейлист...</div>
+  </section>
+
+  <!-- ИГРАЛО РАНЕЕ -->
+  <section>
+    <div class="s-head"><span>Играло ранее</span><i></i></div>
+    <div class="panel hist" id="history"></div>
+  </section>
+
+  <!-- ЛЮДИ -->
+  <section id="people">
+    <div class="s-head"><span>Онлайн в эфире</span><i></i></div>
+    <div class="panel led-board">
+      <div class="led-num" id="onlineNum">—</div>
+      <div class="led-label"><span class="led-dot"></span>слушателей в эфире сейчас</div>
     </div>
-    <div class="box">
-      <div class="lbl">🕒 НЕДАВНО ИГРАЛО</div>
-      <ul class="hist" id="historyList"><li>Загрузка истории треков...</li></ul>
+  </section>
+
+  <!-- ЖУРНАЛ -->
+  <section id="journal">
+    <div class="s-head"><span>Журнал бункера</span><i></i></div>
+    <div class="panel journal">
+      <span class="tag">Запись №214</span>
+      <p><b>Смена принята.</b> Генератор держит напряжение, антенна цела. Ротация пополнена — старые пластинки со склада снова в обороте.</p>
+      <p><b>Просьба к выжившим.</b> Заявки на треки оставляйте в группе — комендант разбирает очередь раз в смену. Дезактивация по средам.</p>
     </div>
-    <div class="row">
-      <a class="vk" href="https://vk.ru/club232186268" target="_blank" rel="noopener">ГРУППА ВК ↗</a>
-      <button class="vk" type="button" onclick="shareRadio()"><span>ПОДЕЛИТЬСЯ</span><span style="color:#ff8c2b;font-size:13px;line-height:1">↪</span></button>
+  </section>
+
+  <!-- СВЯЗЬ -->
+  <section id="contacts">
+    <div class="s-head"><span>Связь с поверхностью</span><i></i></div>
+    <div class="panel">
+      <a class="vk-btn" id="vkLink" href="https://vk.ru/club232186268" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M13.16 17.86c-5.62 0-8.84-3.86-8.98-10.31h2.82c.09 4.7 2.17 6.69 3.81 7.09V7.55h2.66v4.04c1.62-.18 3.33-2.03 3.9-4.04h2.65c-.44 2.46-2.27 4.31-3.58 5.06 1.31.62 3.4 2.22 4.19 5.25h-2.92c-.63-1.97-2.2-3.5-4.24-3.71v3.71h-.31z"/></svg>
+        ГРУППА ВКОНТАКТЕ
+      </a>
+      <div class="contact-note">Заявки в эфир, приветы и донаты на новое оборудование — только через группу. Рация в пути.</div>
     </div>
-    <button class="inst" id="instBtn" type="button" onclick="installApp()">📲 УСТАНОВИТЬ ПРИЛОЖЕНИЕ</button>
-    <div class="st" id="status">Готов к запуску эфира</div>
-  </div>
+  </section>
+
 </div>
-<audio id="radio" preload="none" crossorigin="anonymous"></audio>
+
+<div class="marquee"><div id="mqLine"></div></div>
+<footer>БУНКЕР 36 FM · ГЛУБИНА 36 МЕТРОВ</footer>
+
+<audio id="audio" preload="none"></audio>
+
 <script>
-const ST="bunker36fm",au=document.getElementById("radio"),pl=document.getElementById("player"),bt=document.getElementById("playBtn"),st=document.getElementById("status");
-const barsL=document.querySelectorAll("#eql span"),barsR=document.querySelectorAll("#eqr span"),radVal=document.getElementById("radVal"),dosim=document.getElementById("dosim"),vinyl=document.getElementById("vinyl");
-let on=false,sleepLeft=0,sleepIv=null,defPrompt=null,actx=null,analyser=null,dataArr=null,rafId=null;
-const steps=[0,15,30,45,60];let stepIdx=0;
+/* ===== НАСТРОЙКИ (менять здесь) ===== */
+const STREAM_URL   = 'https://myradio24.org/bunker36fm';                   // поток mp3
+const STATUS_URLS  = [
+  'https://myradio24.com/users/bunker36fm/status.json',
+  'https://myradio24.org/users/bunker36fm/status.json'
+];
+const REFRESH_SEC = 20;   // опрос статуса
 
-function initAudioViz(){
-  if(actx)return;
+/* ===== ЭЛЕМЕНТЫ ===== */
+const audio = document.getElementById('audio');
+const btn = document.getElementById('btnPlay');
+const icoPlay = document.getElementById('icoPlay');
+const icoPause = document.getElementById('icoPause');
+const disc = document.getElementById('disc');
+const tonearm = document.getElementById('tonearm');
+const vol = document.getElementById('vol');
+const etherTime = document.getElementById('etherTime');
+const statusNote = document.getElementById('statusNote');
+const npSong = document.getElementById('npSong');
+const npArtist = document.getElementById('npArtist');
+const historyBox = document.getElementById('history');
+const nextList = document.getElementById('nextList');
+const onlineNum = document.getElementById('onlineNum');
+const mqLine = document.getElementById('mqLine');
+
+mqLine.innerHTML = 'БУНКЕР 36 FM · <b>РОК ИЗ-ПОД ЗЕМЛИ</b> · ЭФИР ЖИВОЙ, КОПАЙ ГЛУБЖЕ · ' +
+  'БУНКЕР 36 FM · <b>РОК ИЗ-ПОД ЗЕМЛИ</b> · ЭФИР ЖИВОЙ, КОПАЙ ГЛУБЖЕ · ';
+
+/* ===== ПЛЕЕР ===== */
+let playing = false, listenStart = 0, activeStatus = 0;
+
+function setUI(on){
+  playing = on;
+  icoPlay.style.display  = on ? 'none' : '';
+  icoPause.style.display = on ? '' : 'none';
+  disc.classList.toggle('playing', on);
+  tonearm.classList.toggle('on', on);
+  btn.classList.toggle('playing', on);
+}
+btn.addEventListener('click', async () => {
+  if (playing){ audio.pause(); setUI(false); statusNote.textContent = 'Гермодверь закрыта. Тишина на глубине.'; return; }
+  statusNote.textContent = 'Устанавливаю связь с эфиром…';
   try{
-    const AC=window.AudioContext||window.webkitAudioContext;
-    actx=new AC();
-    const src=actx.createMediaElementSource(au);
-    analyser=actx.createAnalyser();
-    analyser.fftSize=64;
-    src.connect(analyser);
-    analyser.connect(actx.destination);
-    dataArr=new Uint8Array(analyser.frequencyBinCount);
-  }catch(e){pl.classList.add("fallback")}
-}
-
-function renderViz(){
-  if(!on)return;
-  if(analyser&&dataArr){
-    analyser.getByteFrequencyData(dataArr);
-    let bass=0;
-    for(let i=0;i<7;i++){
-      const v=dataArr[i*2]||0;
-      if(i<3)bass+=v;
-      const h=Math.max(12,Math.round((v/255)*64));
-      if(barsL[i])barsL[i].style.height=h+"px";
-      if(barsR[6-i])barsR[6-i].style.height=Math.max(12,Math.round(h*.85))+"px";
-    }
-    const bAvg=bass/3,rad=Math.round(36+(bAvg/255)*34);
-    radVal.textContent=rad;
-    dosim.classList.toggle("hot",rad>52);
-    vinyl.style.boxShadow="0 16px 40px #000, 0 0 "+(20+Math.round((bAvg/255)*30))+"px rgba(255,115,20,"+(0.4+(bAvg/255)*.5).toFixed(2)+")";
-  }
-  rafId=requestAnimationFrame(renderViz);
-}
-
-function stopRadio(msg){
-  au.pause();au.src="";on=false;cancelAnimationFrame(rafId);
-  pl.classList.remove("playing","fallback");
-  barsL.forEach(b=>b.style.height="18px");
-  barsR.forEach(b=>b.style.height="14px");
-  vinyl.style.boxShadow="";radVal.textContent="14";dosim.classList.remove("hot");
-  bt.textContent="► ВКЛЮЧИТЬ ЭФИР";
-  st.textContent=msg||"Эфир остановлен";
-}
-
-function togglePlay(){
-  if(!on){
-    initAudioViz();
-    if(actx&&actx.state==="suspended")actx.resume();
-    st.textContent="Подключение к бункеру...";
-    au.src="https://myradio24.org/"+ST+"?t="+Date.now();
-    au.volume=document.getElementById("volRange").value;
-    au.play().then(()=>{
-      on=true;pl.classList.add("playing");
-      bt.textContent="❚❚ ВЫКЛЮЧИТЬ ЭФИР";
-      st.textContent="В эфире • Поток активен";
-      radVal.textContent="36";
-      renderViz();
-      upd();
-    }).catch(()=>{
-      st.textContent="Ошибка потока (проверьте оплату MyRadio24)";
-    });
-  }else stopRadio();
-}
-
-function setVol(el){
-  au.volume=el.value;
-  const p=el.value*100;
-  el.style.background="linear-gradient(90deg,#ff8c24 "+p+"%,#2e2825 "+p+"%)";
-}
-
-function cycleTimer(){
-  stepIdx=(stepIdx+1)%steps.length;
-  sleepLeft=steps[stepIdx];
-  clearInterval(sleepIv);
-  const tb=document.getElementById("tmrBtn");
-  if(!sleepLeft){
-    tb.innerHTML='<span style="color:#ff8c2b">☢</span> Сон: Выкл';
-    tb.classList.remove("on");
-    return;
-  }
-  tb.innerHTML='☢ '+sleepLeft+' мин';
-  tb.classList.add("on");
-  sleepIv=setInterval(()=>{
-    sleepLeft--;
-    if(sleepLeft<=0){
-      clearInterval(sleepIv);stepIdx=0;
-      tb.innerHTML='<span style="color:#ff8c2b">☢</span> Сон: Выкл';
-      tb.classList.remove("on");
-      if(on)stopRadio("Выключено по таймеру сна");
-    }else tb.innerHTML='☢ '+sleepLeft+' мин';
-  },60000);
-}
-
-function shareRadio(){
-  const u=location.origin+location.pathname;
-  if(navigator.share)navigator.share({title:"БУНКЕР 36 • Рок-радио Воронежа",text:"Слушай 100% русский рок из Воронежа!",url:u});
-  else{navigator.clipboard&&navigator.clipboard.writeText(u);st.textContent="Ссылка скопирована!";}
-}
-
-window.addEventListener("beforeinstallprompt",e=>{
-  e.preventDefault();defPrompt=e;
-  document.getElementById("instBtn").style.display="block";
-});
-function installApp(){
-  if(!defPrompt)return;
-  defPrompt.prompt();
-  defPrompt.userChoice.then(()=>{defPrompt=null;document.getElementById("instBtn").style.display="none";});
-}
-
-function esc(s){
-  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-}
-
-function renderTrack(song){
-  const el=document.getElementById("nowPlaying");
-  if(!song||song==="Bunker36fm"||song==="bunker36fm"){
-    el.textContent="Бункер 36 FM — Прямой эфир";
-    return;
-  }
-  const idx=song.indexOf(" - ");
-  if(idx>0){
-    const artist=song.slice(0,idx).trim();
-    const title=song.slice(idx+3).trim();
-    el.innerHTML='<span class="art">'+esc(artist)+'</span><span class="trk">'+esc(title)+'</span>';
-  }else{
-    el.textContent=song;
-  }
-}
-
-async function fetchStatus(){
-  const api="https://myradio24.com/users/"+ST+"/status.json?t="+Date.now();
-  const urls=[
-    api,
-    "https://api.allorigins.win/raw?url="+encodeURIComponent(api),
-    "https://corsproxy.io/?"+encodeURIComponent(api)
-  ];
-  for(const u of urls){
-    try{
-      const r=await fetch(u,{cache:"no-store"});
-      if(!r.ok)continue;
-      const d=await r.json();
-      if(d&&(d.song!==undefined||d.title!==undefined||d.listeners!==undefined))return d;
-    }catch(e){}
-  }
-  throw new Error("API unreachable");
-}
-
-async function upd(){
-  try{
-    const d=await fetchStatus();
-    const song=(d.song||d.title||"").trim();
-    renderTrack(song);
-
-    const next=(d.nextsong||d.next||"").trim();
-    document.getElementById("nextPlaying").textContent=next
-      ? "⏭ Далее: "+next
-      : "⏭ Далее: по расписанию эфира";
-
-    if(d.listeners!==undefined)document.getElementById("ls").textContent=d.listeners;
-
-    const listEl=document.getElementById("historyList");
-    if(Array.isArray(d.songs)&&d.songs.length){
-      listEl.innerHTML=d.songs.slice(0,5).map(s=>{
-        const name=typeof s==="string"?s:(s.song||s.title||"");
-        const time=s.time?s.time+" • ":"";
-        return "<li>"+esc(time+name)+"</li>";
-      }).join("");
-    }else{
-      listEl.innerHTML="<li>История треков формируется...</li>";
-    }
-
-    if("mediaSession" in navigator&&song){
-      const p=song.split(" - ");
-      navigator.mediaSession.metadata=new MediaMetadata({
-        artist:p.length>1?p[0].trim():"БУНКЕР 36 • Воронеж",
-        title:p.length>1?p.slice(1).join(" - ").trim():song
-      });
-    }
+    audio.src = STREAM_URL + '?cb=' + Date.now();
+    await audio.play();
+    listenStart = Date.now();
+    setUI(true);
+    statusNote.textContent = 'Связь установлена. Копай глубже.';
   }catch(e){
-    document.getElementById("nextPlaying").textContent="⏭ Далее: по расписанию эфира";
+    statusNote.textContent = 'Браузер не пропустил поток. Попробуй ещё раз или позже.';
+  }
+});
+setInterval(() => {
+  if (!playing) return;
+  const s = Math.floor((Date.now() - listenStart) / 1000);
+  etherTime.textContent = Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+}, 500);
+audio.addEventListener('error', () => {
+  if (playing) setUI(false);
+  statusNote.textContent = 'Поток недоступен. Возможно, эфир перезапускается — попробуй позже.';
+});
+vol.addEventListener('input', () => {
+  audio.volume = vol.value/100;
+  vol.style.setProperty('--fill', vol.value + '%');
+});
+vol.dispatchEvent(new Event('input'));
+
+/* ===== ЭКВАЛАЙЗЕР (огонь) ===== */
+const canvas = document.getElementById('eqCanvas');
+const ctx = canvas.getContext('2d');
+let bars = 34, heights = new Array(bars).fill(0), phases = new Array(bars).fill(0).map(()=>Math.random()*6.28);
+function drawEQ(){
+  const w = canvas.clientWidth * devicePixelRatio, h = canvas.clientHeight * devicePixelRatio;
+  if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
+  ctx.clearRect(0,0,w,h);
+  const bw = w/bars;
+  for (let i=0;i<bars;i++){
+    let target = playing ? (0.28 + 0.62*Math.abs(Math.sin(phases[i]*1.7 + Date.now()/410 + i*0.55)) * (0.55+0.45*Math.sin(Date.now()/1400+i))) : 0.03;
+    heights[i] += (target - heights[i]) * (playing ? 0.18 : 0.06);
+    const bh = heights[i] * h*0.82;
+    const x = i*bw + bw*0.18, bwid = bw*0.64;
+    const g = ctx.createLinearGradient(0,h-bh,0,h);
+    g.addColorStop(0,'#ffd37a'); g.addColorStop(.45,'#ff9a3c'); g.addColorStop(1,'#ff5a1f');
+    ctx.shadowColor = 'rgba(255,130,30,.55)'; ctx.shadowBlur = 8*devicePixelRatio;
+    ctx.fillStyle = g;
+    ctx.fillRect(x, h-bh, bwid, bh);
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = .22;
+    ctx.fillRect(x, h, bwid, bh*0.35);
+    ctx.globalAlpha = 1;
+  }
+  requestAnimationFrame(drawEQ);
+}
+requestAnimationFrame(drawEQ);
+
+/* ===== СТАТУС СТАНЦИИ ===== */
+function fmtSong(np){
+  if (!np) return null;
+  let artist = (np.artist || np.songartist || '').trim();
+  let song   = (np.song || np.songname || '').trim();
+  if (!song && np.songtitle) song = String(np.songtitle).trim();
+  /* если в songtitle уже «Артист — Трек», раскладываем */
+  if (song && !artist && song.includes(' — ')){
+    const p = song.split(' — ');
+    artist = p.shift().trim(); song = p.join(' — ').trim();
+  }
+  if (!song) return null;
+  return {artist: artist || 'БУНКЕР 36 FM', song: song};
+}
+function renderHistory(songs){
+  historyBox.innerHTML = '';
+  const list = (songs || []).slice(0,5);
+  if (!list.length){
+    historyBox.innerHTML = '<div class="hist-row"><span class="name">Слушай эфир — здесь появится история треков.</span></div>';
+    return;
+  }
+  list.forEach((it) => {
+    let artist = '', song = '', time = '';
+    if (Array.isArray(it)){ song = it[1] || it[0] || ''; time = it[0] && it[1] ? it[0] : ''; }
+    else { artist = it.artist || it.songartist || ''; song = it.song || it.songname || ''; time = it.time || it.starttime || ''; }
+    if (song && !artist && song.includes(' — ')){
+      const p = song.split(' — ');
+      artist = p.shift().trim(); song = p.join(' — ').trim();
+    }
+    const row = document.createElement('div');
+    row.className = 'hist-row';
+    const t = time ? '<span class="time">'+time+'</span>' : '';
+    row.innerHTML = t + '<span class="sep">☠</span><span class="name">'+(artist ? artist+' — '+song : song)+'</span>';
+    historyBox.appendChild(row);
+  });
+}
+function renderNext(next){
+  nextList.innerHTML = '';
+  const list = (next || []).slice(0,3);
+  if (!list.length){
+    nextList.innerHTML = '<div class="next-empty">Очередь пуста — авто-DJ подберёт следующий трек сам.</div>';
+    return;
+  }
+  list.forEach((it) => {
+    let txt = '';
+    if (typeof it === 'string') txt = it;
+    else {
+      const a = (it.artist || it.songartist || '').trim();
+      const s = (it.song || it.songname || '').trim();
+      txt = (a && s) ? a + ' — ' + s : (s || it.songtitle || '');
+    }
+    const row = document.createElement('div');
+    row.className = 'next-row';
+    row.innerHTML = '<span class="arr">»</span><span class="nm">'+txt+'</span>';
+    nextList.appendChild(row);
+  });
+}
+function setOnline(n){
+  const prev = onlineNum.textContent;
+  const val = String(n);
+  if (prev !== val){
+    onlineNum.textContent = val;
+    if (prev !== '—'){
+      onlineNum.classList.remove('bump');
+      void onlineNum.offsetWidth;
+      onlineNum.classList.add('bump');
+    }
   }
 }
-upd();
-setInterval(upd,10000);
+async function pollStatus(){
+  for (let i = 0; i < STATUS_URLS.length; i++){
+    try{
+      const r = await fetch(STATUS_URLS[i] + '?cb=' + Date.now(), {cache:'no-store'});
+      if (!r.ok) throw 0;
+      const d = await r.json();
+      activeStatus = i;
+      const cur = fmtSong(d.nowplaying || d.now || d);
+      if (cur){ npSong.textContent = cur.song; npArtist.textContent = cur.artist;
+                document.title = cur.song + ' — БУНКЕР 36 FM'; }
+      const L = (typeof d.listeners === 'number') ? d.listeners
+              : (typeof d.nolisteners === 'number' ? d.nolisteners : null);
+      if (L !== null) setOnline(L);
+      if (d.songs) renderHistory(d.songs);
+      renderNext(d.nextsongs);
+      return;
+    }catch(e){ /* пробуем следующий адрес */ }
+  }
+  statusNote.textContent = 'Связь с центром потеряна… повтор через ' + REFRESH_SEC + ' сек.';
+}
+renderHistory([]);
+renderNext([]);
+pollStatus();
+setInterval(pollStatus, REFRESH_SEC*1000);
+
+/* ===== ПОДГОНКА ЗАГОЛОВКА ПОД ШИРИНУ ЭКРАНА ===== */
+function fitTitle(){
+  const h = document.getElementById('title36');
+  h.style.fontSize = '';
+  const avail = h.parentElement.clientWidth;
+  let size = parseFloat(getComputedStyle(h).fontSize);
+  let guard = 0;
+  while (h.scrollWidth > avail && guard++ < 80){
+    size *= 0.96;
+    h.style.fontSize = size + 'px';
+  }
+}
+if (document.fonts && document.fonts.ready){
+  document.fonts.ready.then(fitTitle);
+}
+fitTitle();
+window.addEventListener('resize', fitTitle);
 </script>
 </body>
 </html>
