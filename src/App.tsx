@@ -7,36 +7,41 @@ import { BunkerView, ChatView, EtherView } from "./components/views";
 import { getNick, saveNick } from "./lib/chat";
 import { IMAGES } from "./assets/images";
 
-function useIsDesktop(breakpoint = 1024) {
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== "undefined" ? window.innerWidth >= breakpoint : false
+function useIsWideOrLandscape() {
+  const [isWide, setIsWide] = useState(() =>
+    typeof window !== "undefined"
+      ? window.innerWidth >= 1024 ||
+        (window.innerWidth >= 640 && window.innerWidth > window.innerHeight)
+      : false
   );
 
   useEffect(() => {
-    const mq = window.matchMedia(`(min-width: ${breakpoint}px)`);
-    const onChange = () => setIsDesktop(mq.matches);
+    const mq = window.matchMedia(
+      "(min-width: 1024px), (min-width: 640px) and (orientation: landscape)"
+    );
+    const onChange = () => setIsWide(mq.matches);
     onChange();
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
-  }, [breakpoint]);
+  }, []);
 
-  return isDesktop;
+  return isWide;
 }
 
 function Shell() {
   const chat = useChat();
   const [nick, setNick] = useState(() => getNick());
   const [nickOpen, setNickOpen] = useState(false);
-  const isDesktop = useIsDesktop(1024);
+  const isDesktop = useIsWideOrLandscape();
 
   return (
     <div className="page-bg" style={{ backgroundImage: `url(${IMAGES.bg})` }}>
       <style>{`
-        @media (min-width: 1024px) {
+        @media (min-width: 1024px), (min-width: 640px) and (orientation: landscape) {
           .app-shell.desktop-mode {
             max-width: 1480px !important;
             width: 100% !important;
-            height: 100vh !important;
+            height: 100dvh !important;
             margin: 0 auto !important;
             display: flex !important;
             flex-direction: column !important;
@@ -47,9 +52,9 @@ function Shell() {
 
           .desktop-grid {
             display: grid !important;
-            grid-template-columns: 390px 1fr 400px;
-            gap: 16px;
-            padding: 16px;
+            grid-template-columns: minmax(240px, 390px) 1fr minmax(240px, 400px);
+            gap: 12px;
+            padding: 12px;
             flex: 1;
             min-height: 0;
             overflow: hidden;
@@ -58,7 +63,7 @@ function Shell() {
           .desktop-col {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 12px;
             min-height: 0;
             overflow-y: auto;
             padding-right: 4px;
@@ -66,7 +71,6 @@ function Shell() {
             scrollbar-color: rgba(255, 107, 0, 0.4) transparent;
           }
 
-          /* Принудительно показываем все секции внутри колонок ПК, если в CSS они скрыты по умолчанию */
           .desktop-col > * {
             display: flex !important;
             flex-direction: column !important;
@@ -149,4 +153,4 @@ export default function App() {
       <Shell />
     </RadioProvider>
   );
-                                             }
+}
