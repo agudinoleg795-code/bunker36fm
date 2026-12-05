@@ -97,6 +97,68 @@ function Shell() {
             min-height: 0 !important;
           }
         }
+
+        /* Компактный режим ТОЛЬКО для невысоких горизонтальных экранов (телефон набок) */
+        @media (max-height: 550px) and (orientation: landscape) {
+          .topbar {
+            padding: 4px 10px !important;
+          }
+          .topbar .status-strip,
+          .topbar .ticker,
+          .topbar .brand-kicker {
+            display: none !important;
+          }
+          .topbar-row {
+            min-height: 32px !important;
+            padding: 0 !important;
+          }
+          .topbar .mark {
+            width: 28px !important;
+            height: 28px !important;
+            font-size: 14px !important;
+          }
+          .topbar .brand-name {
+            font-size: 16px !important;
+          }
+
+          .desktop-grid {
+            gap: 6px !important;
+            padding: 6px !important;
+          }
+
+          /* Компактная шапка чата */
+          .chat-top {
+            padding: 4px 8px !important;
+            margin-bottom: 4px !important;
+          }
+          .chat-title {
+            font-size: 15px !important;
+            line-height: 1.1 !important;
+          }
+          .chat-sub {
+            display: none !important;
+          }
+          .nick-card {
+            padding: 4px 8px !important;
+            margin-bottom: 4px !important;
+            min-height: 0 !important;
+          }
+          .nick-card .avatar {
+            width: 24px !important;
+            height: 24px !important;
+            font-size: 11px !important;
+          }
+          .nick-card .lbl {
+            display: none !important;
+          }
+          .nick-card .nick {
+            font-size: 12px !important;
+          }
+          .nick-card .change-btn {
+            padding: 3px 8px !important;
+            font-size: 10px !important;
+          }
+        }
       `}</style>
 
       <div className={`app-shell ${isDesktop ? "desktop-mode" : ""}`}>
