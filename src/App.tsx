@@ -11,13 +11,13 @@ function useIsWideOrLandscape() {
   const [isWide, setIsWide] = useState(() =>
     typeof window !== "undefined"
       ? window.innerWidth >= 1024 ||
-        (window.innerWidth >= 640 && window.innerWidth > window.innerHeight)
+        (window.innerWidth >= 560 && window.innerWidth > window.innerHeight)
       : false
   );
 
   useEffect(() => {
     const mq = window.matchMedia(
-      "(min-width: 1024px), (min-width: 640px) and (orientation: landscape)"
+      "(min-width: 1024px), (min-width: 560px) and (orientation: landscape)"
     );
     const onChange = () => setIsWide(mq.matches);
     onChange();
@@ -37,7 +37,7 @@ function Shell() {
   return (
     <div className="page-bg" style={{ backgroundImage: `url(${IMAGES.bg})` }}>
       <style>{`
-        @media (min-width: 1024px), (min-width: 640px) and (orientation: landscape) {
+        @media (min-width: 1024px), (min-width: 560px) and (orientation: landscape) {
           .app-shell.desktop-mode {
             max-width: 1480px !important;
             width: 100% !important;
@@ -52,21 +52,30 @@ function Shell() {
 
           .desktop-grid {
             display: grid !important;
-            grid-template-columns: minmax(240px, 390px) 1fr minmax(240px, 400px);
-            gap: 12px;
-            padding: 12px;
+            grid-template-columns: 1.15fr 1fr 1.15fr;
+            gap: 10px;
+            padding: 10px;
             flex: 1;
             min-height: 0;
             overflow: hidden;
           }
 
+          @media (min-width: 1024px) {
+            .desktop-grid {
+              grid-template-columns: 390px 1fr 400px;
+              gap: 16px;
+              padding: 16px;
+            }
+          }
+
           .desktop-col {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
+            min-width: 0;
             min-height: 0;
             overflow-y: auto;
-            padding-right: 4px;
+            padding-right: 2px;
             scrollbar-width: thin;
             scrollbar-color: rgba(255, 107, 0, 0.4) transparent;
           }
@@ -79,6 +88,7 @@ function Shell() {
             position: static !important;
             transform: none !important;
             padding-bottom: 0 !important;
+            min-width: 0 !important;
           }
 
           .desktop-col-chat > * {
