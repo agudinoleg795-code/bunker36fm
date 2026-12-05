@@ -6,7 +6,7 @@ import { PlayerView } from "./components/player";
 import { BunkerView, ChatView, EtherView } from "./components/views";
 import { getNick, saveNick } from "./lib/chat";
 import { IMAGES } from "./assets/images";
-
+import { RequestsBox } from "./components/RequestsBox";
 function useIsWideOrLandscape() {
   const [isWide, setIsWide] = useState(() =>
     typeof window !== "undefined"
@@ -173,7 +173,7 @@ function Shell() {
 
             {/* Центральная колонка: Эфир + Досье Бункера */}
             <section className="desktop-col desktop-col-center">
-              <EtherView />
+              <EtherView /><RequestsBox />
               <BunkerView online={chat.online} />
             </section>
 
