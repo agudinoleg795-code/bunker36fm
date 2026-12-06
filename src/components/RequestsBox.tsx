@@ -2,6 +2,9 @@ import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { FB_BASE, getNick, getSid, postChatMessage } from "../lib/chat";
 
 const DJ_PASS = "Sk6208031994";
+const TABLE_URL = "https://myradio24.com/ru/table/bunker36fm
+  ";
+
 type ReqStatus = "pending" | "approved" | "rejected";
 interface TrackReq {
   track: string; link?: string; note?: string; nick: string; sid: string;
@@ -9,9 +12,10 @@ interface TrackReq {
 }
 
 const sBox: CSSProperties = { marginTop: 12, border: "1px solid rgba(255,107,0,.35)" };
-const sRow: CSSProperties = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 };
+const sRow: CSSProperties = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" };
 const sIn: CSSProperties = { background: "#121216", border: "1px solid #333", borderRadius: 6, padding: "7px 8px", color: "#fff", fontSize: 12, width: "100%" };
 const sBtn: CSSProperties = { background: "#ff6b00", color: "#09090b", border: "none", borderRadius: 6, padding: "6px 10px", fontWeight: 700, fontSize: 11, cursor: "pointer" };
+const sBtnAlt: CSSProperties = { background: "#1e1e26", color: "#ff8a3d", border: "1px solid rgba(255,107,0,.5)", borderRadius: 6, padding: "6px 10px", fontWeight: 700, fontSize: 11, cursor: "pointer" };
 const sMini: CSSProperties = { borderRadius: 4, padding: "3px 7px", fontSize: 10, fontWeight: 700, cursor: "pointer" };
 
 export function RequestsBox() {
@@ -21,6 +25,7 @@ export function RequestsBox() {
   const [note, setNote] = useState("");
   const [sending, setSending] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
+  const [tableOpen, setTableOpen] = useState(false);
   const [isDj, setIsDj] = useState(() => localStorage.getItem("b36_dj_auth") === "1");
   const [passOpen, setPassOpen] = useState(false);
   const [passInput, setPassInput] = useState("");
@@ -82,8 +87,21 @@ export function RequestsBox() {
     <section className="panel" style={sBox}>
       <header className="panel-head" style={sRow}>
         <span><b className="panel-title">ЗАБРОС В ЭФИР</b> · АНДЕГРАУНД</span>
-        <span style={{ display: "flex", gap: 6 }}>
-          <button type="button" style={sBtn} onClick={() => setFormOpen((v) => !v)}>{formOpen ? "ЗАКРЫТЬ" : "+ ЗАБРОСИТЬ"}</button>
+        <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            style={sBtn}
+            onClick={() => { setTableOpen((v) => !v); setFormOpen(false); }}
+          >
+            {tableOpen ? "СКРЫТЬ СТОЛ" : "🎵 ЗАКАЗАТЬ В ЭФИР"}
+          </button>
+          <button
+            type="button"
+            style={sBtnAlt}
+            onClick={() => { setFormOpen((v) => !v); setTableOpen(false); }}
+          >
+            {formOpen ? "ЗАКРЫТЬ" : "+ СВОЙ ТРЕК"}
+          </button>
           {isDj ? (
             <button type="button" style={{ ...sMini, background: "#233318", color: "#c9f45a", border: "1px solid #c9f45a" }} onClick={() => { setIsDj(false); localStorage.removeItem("b36_dj_auth"); }}>DJ ON</button>
           ) : (
@@ -91,12 +109,24 @@ export function RequestsBox() {
           )}
         </span>
       </header>
+
+      {tableOpen && (
+        <div style={{ marginTop: 10, borderRadius: 8, overflow: "hidden", border: "1px solid #333", background: "#fff" }}>
+          <iframe
+            src={TABLE_URL}
+            title="Стол заказов Бункер 36"
+            style={{ width: "100%", height: 420, border: "none", display: "block" }}
+          />
+        </div>
+      )}
+
       {passOpen && !isDj && (
         <form onSubmit={login} style={{ ...sRow, marginTop: 8 }}>
           <input type="password" value={passInput} onChange={(e) => setPassInput(e.target.value)} placeholder="Код шефа..." style={sIn} />
           <button type="submit" style={sBtn}>ВХОД</button>
         </form>
       )}
+
       {formOpen && (
         <form onSubmit={submit} style={{ display: "grid", gap: 7, marginTop: 8 }}>
           <input required maxLength={90} value={track} onChange={(e) => setTrack(e.target.value)} placeholder="Группа — Название трека *" style={sIn} />
@@ -105,6 +135,7 @@ export function RequestsBox() {
           <button type="submit" disabled={sending} style={sBtn}>{sending ? "ОТПРАВКА..." : "ОТПРАВИТЬ В БУНКЕР"}</button>
         </form>
       )}
+
       <ul style={{ listStyle: "none", padding: 0, margin: "10px 0 0", display: "grid", gap: 8, maxHeight: 250, overflowY: "auto" }}>
         {items.length === 0 && <li style={{ fontSize: 12, opacity: 0.65, textAlign: "center" }}>Пока тихо. Забрось первый трек в эфир!</li>}
         {items.map(([id, m]) => {
