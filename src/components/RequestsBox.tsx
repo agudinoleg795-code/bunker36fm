@@ -2,8 +2,9 @@ import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { FB_BASE, getNick, getSid, postChatMessage } from "../lib/chat";
 
 const DJ_PASS = "Sk6208031994";
-const TABLE_URL = "https://myradio24.com/ru/table/bunker36fm
-  ";
+const TABLE_URL = "https://myradio24.com/ru/table/bunker36fm";
+  
+  
 
 type ReqStatus = "pending" | "approved" | "rejected";
 interface TrackReq {
