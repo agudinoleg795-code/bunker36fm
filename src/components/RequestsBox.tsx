@@ -3,8 +3,6 @@ import { FB_BASE, getNick, getSid, postChatMessage } from "../lib/chat";
 import roomBg from "../../room.jpg";
 const DJ_PASS = "Sk6208031994";
 const TABLE_URL = "https://myradio24.com/ru/table/bunker36fm";
-  
-  
 
 type ReqStatus = "pending" | "approved" | "rejected";
 interface TrackReq {
@@ -111,29 +109,28 @@ export function RequestsBox() {
         </span>
       </header>
 
-              {tableOpen && (
-          <div style={{
-            marginTop: 10,
-            borderRadius: 8,
-            overflow: "hidden",
-            border: "1px solid rgba(255, 107, 0, 0.5)",
-            background: "linear-gradient(rgba(10, 10, 10, 0.65), rgba(10, 10, 10, 0.78)), url(" + roomBg + ") center/cover no-repeat"
-          }}>
-            <iframe
-              src={TABLE_URL}
-              title="Стол заказов Бункер 36"
-              style={{
-                width: "100%",
-                height: 450,
-                border: "none",
-                display: "block",
-                filter: "invert(0.92) hue-rotate(180deg) contrast(1.08)",
-                mixBlendMode: "lighten"
-              }}
-            />
-          </div>
-        )}
-
+      {tableOpen && (
+        <div style={{
+          marginTop: 10,
+          borderRadius: 8,
+          overflow: "hidden",
+          border: "1px solid rgba(255, 107, 0, 0.5)",
+          background: "linear-gradient(rgba(15, 15, 18, 0.35), rgba(15, 15, 18, 0.45)), url(" + roomBg + ") center/cover no-repeat"
+        }}>
+          <iframe
+            src={TABLE_URL}
+            title="Стол заказов Бункер 36"
+            style={{
+              width: "100%",
+              height: 450,
+              border: "none",
+              display: "block",
+              filter: "invert(0.9) hue-rotate(180deg) brightness(1.15) contrast(1.05) saturate(0.85)",
+              mixBlendMode: "screen"
+            }}
+          />
+        </div>
+      )}
 
       {passOpen && !isDj && (
         <form onSubmit={login} style={{ ...sRow, marginTop: 8 }}>
@@ -160,13 +157,13 @@ export function RequestsBox() {
               <p style={{ ...sRow, margin: 0 }}><strong style={{ fontSize: 13, color: "#fff" }}>{m.track}</strong><span style={{ fontSize: 10, fontWeight: 700, color: st[1], whiteSpace: "nowrap" }}>{st[0]}</span></p>
               <small style={{ fontSize: 11, opacity: 0.7 }}>От: {m.nick} • {m.time}{m.note ? ` • ${m.note}` : ""}</small>
               {m.link && <a href={m.link.startsWith("http") ? m.link : `https://${m.link}`} target="_blank" rel="noreferrer" style={{ fontSize: 11, color: "#ff8a3d" }}>Открыть трек ↗</a>}
-              {m.status === "rejected" && m.verdict && <small style={{ fontSize: 11, color: "#ff8585" }}>Вердикт: {m.verdict}</small>}
+              {m.status === "rejected" && m.verdict && <small style={{ fontSize: 11, color: "#ff8585" }}>Причина: {m.verdict}</small>}
               {isDj && (
-                <p style={{ display: "flex", gap: 6, margin: "4px 0 0" }}>
-                  <button type="button" onClick={() => void setStatus(id, "approved")} style={{ ...sMini, background: "#233318", color: "#c9f45a", border: "1px solid #c9f45a" }}>✓ В ротацию</button>
-                  <button type="button" onClick={() => void setStatus(id, "rejected")} style={{ ...sMini, background: "#381818", color: "#ff7b7b", border: "1px solid #ff7b7b" }}>✕ Отсеять</button>
-                  <button type="button" onClick={() => void del(id)} style={{ ...sMini, background: "#222", color: "#bbb", border: "1px solid #444", marginLeft: "auto" }}>Удалить</button>
-                </p>
+                <div style={{ display: "flex", gap: 6, marginTop: 4 }}>
+                  <button type="button" style={{ ...sMini, background: "#233318", color: "#c9f45a", border: "1px solid #c9f45a" }} onClick={() => setStatus(id, "approved")}>В ЭФИР</button>
+                  <button type="button" style={{ ...sMini, background: "#331818", color: "#ff8585", border: "1px solid #ff6b6b" }} onClick={() => setStatus(id, "rejected")}>ОТСЕВ</button>
+                  <button type="button" style={{ ...sMini, background: "#1e1e26", color: "#aaa", border: "1px solid #444" }} onClick={() => del(id)}>УДАЛИТЬ</button>
+                </div>
               )}
             </li>
           );
