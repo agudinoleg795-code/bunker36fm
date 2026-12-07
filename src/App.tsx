@@ -159,7 +159,17 @@ function Shell() {
             font-size: 10px !important;
           }
         }
-      `}</style>
+             .desktop-col-center > *:nth-child(2),
+      .desktop-col-center > *:nth-child(2) *,
+      .desktop-col-center > *:nth-child(2)::before,
+      .desktop-col-center > *:nth-child(2)::after {
+        filter: none !important;
+        -webkit-filter: none !important;
+        backdrop-filter: none !important;
+      }
+      
+     `}</style>
+      
 
       <div className={`app-shell ${isDesktop ? "desktop-mode" : ""}`}>
         <TopBar online={chat.online} />
