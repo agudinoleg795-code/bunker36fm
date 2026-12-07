@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { FB_BASE, getNick, getSid, postChatMessage } from "../lib/chat";
-
+import roomBg from "../../room.jpg";
 const DJ_PASS = "Sk6208031994";
 const TABLE_URL = "https://myradio24.com/ru/table/bunker36fm";
   
@@ -111,15 +111,29 @@ export function RequestsBox() {
         </span>
       </header>
 
-      {tableOpen && (
-        <div style={{ marginTop: 10, borderRadius: 8, overflow: "hidden", border: "1px solid #333", background: "#fff" }}>
-          <iframe
-            src={TABLE_URL}
-            title="Стол заказов Бункер 36"
-            style={{ width: "100%", height: 420, border: "none", display: "block" }}
-          />
-        </div>
-      )}
+              {tableOpen && (
+          <div style={{
+            marginTop: 10,
+            borderRadius: 8,
+            overflow: "hidden",
+            border: "1px solid rgba(255, 107, 0, 0.5)",
+            background: "linear-gradient(rgba(10, 10, 10, 0.65), rgba(10, 10, 10, 0.78)), url(" + roomBg + ") center/cover no-repeat"
+          }}>
+            <iframe
+              src={TABLE_URL}
+              title="Стол заказов Бункер 36"
+              style={{
+                width: "100%",
+                height: 450,
+                border: "none",
+                display: "block",
+                filter: "invert(0.92) hue-rotate(180deg) contrast(1.08)",
+                mixBlendMode: "lighten"
+              }}
+            />
+          </div>
+        )}
+
 
       {passOpen && !isDj && (
         <form onSubmit={login} style={{ ...sRow, marginTop: 8 }}>
