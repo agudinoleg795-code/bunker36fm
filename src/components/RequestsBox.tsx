@@ -125,9 +125,9 @@ export function RequestsBox() {
               height: 450,
               border: "none",
               display: "block",
-              filter: "invert(0.92) grayscale(1) contrast(1.1)",
+               
               
-              mixBlendMode: "screen"
+               
             }}
           />
         </div>
