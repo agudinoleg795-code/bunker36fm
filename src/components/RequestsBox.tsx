@@ -125,7 +125,8 @@ export function RequestsBox() {
               height: 450,
               border: "none",
               display: "block",
-              filter: "invert(0.9) hue-rotate(180deg) brightness(1.15) contrast(1.05) saturate(0.85)",
+              filter: "invert(0.92) grayscale(1) contrast(1.1)",
+              
               mixBlendMode: "screen"
             }}
           />
