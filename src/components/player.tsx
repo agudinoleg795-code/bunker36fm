@@ -261,8 +261,8 @@ export function PlayerView() {
       </div>
         {typeof navigator !== "undefined" && !navigator.userAgent.includes("wv") && (
           <a
-            href="https://github.com/agudinoleg795-code/bunker36fm/raw/main/Bunker36.apk"
-            download="Bunker36.apk"
+            href="https://github.com/agudinoleg795-code/bunker36fm/raw/main/bunker36%20(1).apk"
+            download="bunker36 (1).apk"
             style={{
               display: "flex",
               alignItems: "center",
