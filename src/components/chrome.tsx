@@ -22,7 +22,7 @@ function Ticker() {
       <i className="ticker-sep" />
       <span>AUTO-DJ</span>
       <i className="ticker-sep" />
-      <span>128 / 32 KBPS</span>
+      <span>128 KBPS STEREO</span>
       <i className="ticker-sep" />
       <b>БЕЗ ЦЕНЗУРЫ</b>
       <i className="ticker-sep" />
