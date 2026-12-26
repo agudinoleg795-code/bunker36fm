@@ -57,6 +57,12 @@ export async function postChatMessage(text: string, replyTo?: ReplyTo): Promise<
   });
   if (!res.ok) throw new Error(`post ${res.status}`);
 }
+export async function deleteChatMessage(id: string): Promise<void> {
+  const res = await fetch(`${FB_BASE}/chat/${encodeURIComponent(id)}.json`, {
+    method: "DELETE",
+  });
+  if (!res.ok) throw new Error(`delete ${res.status}`);
+}
 
 export async function pingPresence(sid: string): Promise<void> {
   await fetch(`${FB_BASE}/presence/${sid}.json`, {
