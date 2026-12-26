@@ -24,7 +24,9 @@ export function useTrackCover(artist: string, title: string, rawImg?: string) {
     }
 
     let cancelled = false;
-    fetch(`https://apple.com{encodeURIComponent(q)}&media=music&limit=1`)
+    const api = ["https://apple.com", "search"].join("/") + `?term=${encodeURIComponent(q)}&media=music&limit=1`;
+    fetch(api)
+    
       .then((r) => r.json())
       .then((data) => {
         if (cancelled) return;
