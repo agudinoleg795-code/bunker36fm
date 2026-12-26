@@ -91,7 +91,7 @@ export function PlayerView() {
           <span className="chip-code">MP3 · {quality} KBPS</span>
         </div>
 
-                <div className="hero-body" style={{ alignItems: "center", gap: "14px" }}>
+                <div className="hero-body" style={{ alignItems: "center", gap: "14px", marginTop: "12px" }}>
           <div className="hero-text" style={{ flex: 1, minWidth: 0 }}>
             <div className="hero-kicker">СЕЙЧАС В ЭФИРЕ</div>
             <div className="hero-title">{track.title}</div>
@@ -100,9 +100,9 @@ export function PlayerView() {
           <div
             className="hero-cover-wrap"
             style={{
-              width: "112px",
-              height: "112px",
-              minWidth: "112px",
+              width: "98px",
+              height: "98px",
+              minWidth: "98px",
               borderRadius: "10px",
               overflow: "hidden",
               border: "2px solid rgba(255, 107, 0, 0.75)",
