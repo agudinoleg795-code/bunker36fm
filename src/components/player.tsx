@@ -45,7 +45,8 @@ export function PlayerView() {
   } = useRadio();
 
   const [sleepMenuOpen, setSleepMenuOpen] = useState(false);
-
+  const trackCover = useTrackCover(track.artist, track.title, (status as Record<string, any>)?.img);
+  
   useEffect(() => {
     if (!sleepMenuOpen) return;
     const close = (e: MouseEvent) => {
