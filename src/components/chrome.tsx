@@ -11,6 +11,7 @@ import {
   ListIcon,
   PauseIcon,
   PlayIcon,
+  RadioIcon,
 } from "./icons";
 
 function Ticker() {
@@ -99,6 +100,7 @@ const NAV: { id: Tab; label: string; icon: ReactNode }[] = [
   { id: "player", label: "Плеер", icon: <DiscIcon /> },
   { id: "ether", label: "Эфир", icon: <ListIcon /> },
   { id: "chat", label: "Рация", icon: <ChatIcon /> },
+  { id: "order", label: "Заказ", icon: <RadioIcon /> },
   { id: "bunker", label: "Бункер", icon: <InfoIcon /> },
 ];
 
@@ -106,9 +108,17 @@ export function BottomNav() {
   const { tab, setTab } = useRadio();
 
   return (
-    <nav className="bottom-nav">
+    <nav
+      className="bottom-nav"
+      style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)" }}
+    >
       {NAV.map((n) => (
-        <button key={n.id} className={cn("nav-item", tab === n.id && "active")} onClick={() => setTab(n.id)}>
+        <button
+          key={n.id}
+          className={cn("nav-item", tab === n.id && "active")}
+          onClick={() => setTab(n.id)}
+          style={{ padding: "8px 2px", fontSize: "10px", minWidth: 0 }}
+        >
           <span className="nav-ico">{n.icon}</span>
           <span>{n.label}</span>
         </button>
@@ -120,7 +130,7 @@ export function BottomNav() {
 export function MiniPlayer() {
   const { tab, setTab, playing, togglePlay, track } = useRadio();
 
-  if (tab === "player") return null;
+  if (tab === "player" || tab === "chat") return null;
 
   return (
     <div className="dock">
