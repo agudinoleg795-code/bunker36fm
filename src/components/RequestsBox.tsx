@@ -20,23 +20,7 @@ export function RequestsBox() {
         </span>
       </div>
 
-      <div
-        className="panel"
-        style={{
-          marginBottom: "10px",
-          flexShrink: 0,
-          border: "1px solid rgba(255, 107, 0, 0.45)",
-          background: `linear-gradient(180deg, rgba(14,14,17,0.88) 0%, rgba(14,14,17,0.96) 100%), url(${roomBg}) center/cover no-repeat`,
-        }}
-      >
-        <div className="panel-head" style={{ marginBottom: "6px" }}>
-          <span className="panel-title">СЕЙЧАС В ЭФИРЕ</span>
-          <span className="panel-note">{status?.djname?.toUpperCase() || "AUTO-DJ"}</span>
-        </div>
-        <div style={{ fontSize: "13px", fontWeight: 700, color: "#f4f4f5" }}>
-          {track.artist} — {track.title}
-        </div>
-      </div>
+      
 
       <div
         style={{
