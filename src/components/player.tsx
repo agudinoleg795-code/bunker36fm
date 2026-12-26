@@ -2,6 +2,8 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { useRadio } from "../store";
 import { cn } from "../utils/cn";
 import { IMAGES } from "../assets/images";
+import { useTrackCover } from "../hooks/useTrackCover";
+
 import {
   ChevronRightIcon,
   MoonIcon,
