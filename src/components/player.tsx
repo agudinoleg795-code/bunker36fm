@@ -97,12 +97,13 @@ export function PlayerView() {
             <div className="hero-title">{track.title}</div>
             <div className="hero-artist">{track.artist}</div>
           </div>
-          <div
+                    <div
             className="hero-cover-wrap"
             style={{
-              width: "88px",
-              height: "88px",
-              minWidth: "88px",
+              width: "76px",
+              height: "76px",
+              minWidth: "76px",
+              marginBottom: "6px",
               borderRadius: "10px",
               overflow: "hidden",
               border: "2px solid rgba(255, 107, 0, 0.75)",
@@ -110,6 +111,7 @@ export function PlayerView() {
               position: "relative",
             }}
           >
+                      
 
             <img
               className="hero-cover"
