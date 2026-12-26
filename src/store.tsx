@@ -2,7 +2,8 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { fetchStatus, parseTrack, STREAM_32, streamUrl, type Quality, type RadioStatus } from "./lib/radio";
 import { getNick, postChatMessage } from "./lib/chat";
 
-export type Tab = "player" | "ether" | "chat" | "bunker";
+export type Tab = "player" | "ether" | "chat" | "order" | "bunker";
+
 
 export type SleepState =
   | { kind: "mins"; deadline: number }
@@ -451,7 +452,8 @@ export function RadioProvider({ children }: { children: React.ReactNode }) {
       (status?.songs ?? [])
         .filter((s) => s.song && !/реклам/i.test(s.song))
         .slice(0, 12)
-        .map((s) => ({ time: s.time ?? "", song: s.song ?? "" })),
+        .map((s) => ({ time: String(s.time ?? "").slice(0, 5), song: s.song ?? "" })),
+              
     [status],
   );
 
