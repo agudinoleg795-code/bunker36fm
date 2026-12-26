@@ -75,7 +75,18 @@ export function PlayerView() {
 
   return (
     <section className={cn("view", tab === "player" && "active")}>
-      <div className={cn("hero", (playing || connecting) && "playing")} style={{ minHeight: "145px", height: "145px", padding: "10px 14px" }}>
+       <div
+     className={cn("hero", (playing || connecting) && "playing")}
+     style={{
+       minHeight: "175px",
+       height: "175px",
+       padding: "12px 14px",
+       marginLeft: "-6px",
+       marginRight: "-6px",
+       width: "calc(100% + 12px)",
+     }}
+   >
+         
         
         
         <img className="hero-img" src={IMAGES.stage} alt="Подземная сцена БУНКЕР 36" draggable={false} />
@@ -112,9 +123,10 @@ export function PlayerView() {
                       <div
             className="hero-cover-wrap"
             style={{
-              width: "68px",
-              height: "68px",
-              minWidth: "68px",
+              width: "96px",
+              height: "96px",
+              minWidth: "96px",
+              
               
               margin: 0,
               transform: "none",
@@ -170,7 +182,15 @@ export function PlayerView() {
         </div>
       ) : null}
 
-      <div className={cn("deck", (playing || connecting) && "playing")}>
+            <div
+        className={cn("deck", (playing || connecting) && "playing")}
+        style={{
+          marginLeft: "-6px",
+          marginRight: "-6px",
+          width: "calc(100% + 12px)",
+        }}
+      >
+      
         <div className="deck-head">
           <span>ДЕКА · БУНКЕР 36</span>
           <span className={cn("deck-state", connecting && "wait", playing && "on", playbackError && "err")}>
