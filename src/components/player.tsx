@@ -284,7 +284,8 @@ export function PlayerView() {
       </div>
         {typeof navigator !== "undefined" && !navigator.userAgent.includes("wv") && (
           <a
-                href={["https://github.com", "agudinoleg795-code", "bunker36-apk", "releases", "latest", "download", "Bunker36.apk"].join("/")}
+                 href={["https://raw", "githubusercontent", "com/agudinoleg795-code/bunker36fm/main/Bunker36.apk"].join(".")}
+            
             
             download="Bunker36.apk"
             
