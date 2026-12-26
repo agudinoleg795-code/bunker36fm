@@ -451,7 +451,8 @@ export function RadioProvider({ children }: { children: React.ReactNode }) {
     () =>
       (status?.songs ?? [])
         .filter((s) => s.song && !/реклам/i.test(s.song))
-        .slice(0, 12)
+        .slice(0, 20)
+      
         .map((s) => ({ time: String(s.time ?? "").slice(0, 5), song: s.song ?? "" })),
               
     [status],
