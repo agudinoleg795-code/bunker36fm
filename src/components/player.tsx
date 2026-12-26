@@ -3,6 +3,7 @@ import { useRadio } from "../store";
 import { cn } from "../utils/cn";
 import { IMAGES } from "../assets/images";
 import { useTrackCover } from "../hooks/useTrackCover";
+import { postChatMessage, FB_BASE } from "../lib/chat";
 
 import {
   ChevronRightIcon,
@@ -48,7 +49,72 @@ export function PlayerView() {
 
   const [sleepMenuOpen, setSleepMenuOpen] = useState(false);
   const trackCover = useTrackCover(track.artist, track.title, (status as Record<string, any>)?.img);
-  
+  const [rockCount, setRockCount] = useState(0);
+  const [toastCount, setToastCount] = useState(0);
+  const [reactFlash, setReactFlash] = useState<"rock" | "toast" | null>(null);
+
+  const trackKey = `${track.artist}-${track.title}`.replace(/[^a-zA-Zа-яА-Я0-9_-]/g, "_").slice(0, 60) || "live";
+
+  useEffect(() => {
+    let alive = true;
+    const loadCounts = async () => {
+      try {
+        const [r1, r2] = await Promise.all([
+          fetch(`${FB_BASE}/reactions/rock/${trackKey}.json`).then((r) => r.json()),
+          fetch(`${FB_BASE}/reactions/toast.json`).then((r) => r.json()),
+        ]);
+        if (!alive) return;
+        setRockCount(Number(r1) || 0);
+        setToastCount(Number(r2) || 0);
+      } catch {
+        /* noop */
+      }
+    };
+    loadCounts();
+    const id = setInterval(loadCounts, 12000);
+    return () => {
+      alive = false;
+      clearInterval(id);
+    };
+  }, [trackKey]);
+
+  const sendReaction = async (type: "rock" | "toast") => {
+    if (reactFlash) return;
+    setReactFlash(type);
+    try {
+      navigator.vibrate?.(45);
+    } catch {
+      /* noop */
+    }
+    const trackLabel = `${track.artist} — ${track.title}`;
+    try {
+      if (type === "rock") {
+        const nextVal = rockCount + 1;
+        setRockCount(nextVal);
+        await Promise.all([
+          fetch(`${FB_BASE}/reactions/rock/${trackKey}.json`, {
+            method: "PUT",
+            body: JSON.stringify(nextVal),
+          }),
+          postChatMessage(`🤘 КАЧАЕТ: ${trackLabel}`),
+        ]);
+      } else {
+        const nextVal = toastCount + 1;
+        setToastCount(nextVal);
+        await Promise.all([
+          fetch(`${FB_BASE}/reactions/toast.json`, {
+            method: "PUT",
+            body: JSON.stringify(nextVal),
+          }),
+          postChatMessage(`🥃 ЧОКНУЛСЯ ЗА ЭФИР: ${trackLabel}`),
+        ]);
+      }
+    } catch {
+      /* noop */
+    }
+    setTimeout(() => setReactFlash(null), 1500);
+  };
+
   useEffect(() => {
     if (!sleepMenuOpen) return;
     const close = (e: MouseEvent) => {
