@@ -1,20 +1,19 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { useRadio } from "../store";
 import type { useChat } from "../hooks/useChat";
-import { isOnAir, streamUrl, VK_URL } from "../lib/radio";
+import { isOnAir, VK_URL } from "../lib/radio";
 import type { ReplyTo } from "../lib/chat";
 import { cn } from "../utils/cn";
 import { IMAGES } from "../assets/images";
-import { ArrowUpRightIcon, CheckIcon, CopyIcon, RadioIcon, SendIcon, SignalIcon } from "./icons";
+import { useTrackCover } from "../hooks/useTrackCover";
+import { ArrowUpRightIcon, RadioIcon, SendIcon, SignalIcon } from "./icons";
 
 const EMOJIS = [
-  "🤘", "🔥", "💀", "🎸", "☢️", "😈", "🍺",
-  "😎", "👍", "💥", "⚡", "😂", "🤯", "🤝",
-  "🫡", "🥃", "☠️", "🎧", "👊", "🤟", "😤",
-  "🤠", "🧨", "🍻", "🙃", "🦇", "👁️", "🕸️",
+  "🤘", "🔥", "⚡", "🎸", "🥁", "💀", "🍻", "🎧", "☢️", "🖤", "👊", "🎶",
+  "😎", "🚀", "💣", "🔊", "🧨", "😈", "🦾", "🍺", "🥃", "🎤", "📻", "⭐",
 ];
 
-const AVATAR_COLORS = ["#ff8a3d", "#ffc95c", "#c9f45a", "#7fd4c1", "#8fb7ff", "#d99bff", "#ff8fa3"];
+const AVATAR_COLORS = ["#ff6b00", "#ffb800", "#a3e635", "#38bdf8", "#f472b6", "#c084fc", "#fb923c"];
 
 function avatarStyle(name: string): CSSProperties {
   let hash = 0;
@@ -31,7 +30,6 @@ function listenersWord(n: number): string {
   return "СЛУШАТЕЛЕЙ";
 }
 
-/* ==================== ЭФИР ==================== */
 export function EtherView() {
   const {
     tab,
@@ -41,20 +39,18 @@ export function EtherView() {
     history,
     quality,
     setQuality,
-    
-    
     playing,
     connecting,
   } = useRadio();
+
+  const trackCover = useTrackCover(track.artist, track.title, (status as Record<string, any>)?.img);
 
   return (
     <section className={cn("view", tab === "ether" && "active")}>
       <div className="view-head">
         <div>
           <div className="eyebrow">ОНЛАЙН-ТРАНСЛЯЦИЯ</div>
-          <h1 className="view-title">
-            ЭФИР<span>.</span>
-          </h1>
+          <h1 className="view-title">ЭФИР</h1>
         </div>
         <span className="live-chip">
           <span className="live-dot" />
@@ -63,7 +59,13 @@ export function EtherView() {
       </div>
 
       <div className="now-card">
-        <img className="now-cover" src={IMAGES.cover} alt="" draggable={false} />
+        <img
+          className="now-cover"
+          src={trackCover}
+          alt={track.title}
+          draggable={false}
+          style={{ objectFit: "cover" }}
+        />
         <div className="now-info">
           <div className="kicker">СЕЙЧАС ИГРАЕТ</div>
           <div className="now-title">{track.title}</div>
@@ -72,7 +74,6 @@ export function EtherView() {
         <div className="now-side">
           <span className="onair-badge">{connecting ? "CONN" : playing ? "PLAY" : "PAUSE"}</span>
           <div className={cn("eq", (playing || connecting) && "on")}>
-            <span />
             <span />
             <span />
             <span />
@@ -95,17 +96,17 @@ export function EtherView() {
       <div className="panel">
         <div className="panel-head">
           <span className="panel-title">СИГНАЛ / БИТРЕЙТ</span>
-          <span className="panel-note">{quality === 128 ? "ВЫСОКИЙ" : "ЭКОНОМНЫЙ"} РЕЖИМ</span>
+          <span className="panel-note">128 KBPS STEREO</span>
         </div>
-        
-               <div className="channel-grid" style={{ gridTemplateColumns: "1fr" }}>
-       <button className={cn("channel", quality === 128 && "active")} onClick={() => setQuality(128)}>
-         <b>128</b>
-         <span>KBPS · STEREO</span>
-       </button>
-     </div>
-          
-        
+        <div className="channel-grid" style={{ gridTemplateColumns: "1fr" }}>
+          <button
+            className={cn("channel", quality === 128 && "active")}
+            onClick={() => setQuality(128)}
+          >
+            <b>128</b>
+            <span>KBPS · STEREO</span>
+          </button>
+        </div>
         <div className="tags">
           <span className="tag">ROCK</span>
           <span className="tag">METAL</span>
@@ -113,7 +114,6 @@ export function EtherView() {
           <span className="tag">GRUNGE</span>
           <span className="tag">UNDERGROUND</span>
         </div>
-        
       </div>
 
       <div className="log">
@@ -141,8 +141,8 @@ export function EtherView() {
     </section>
   );
 }
+const VOICE_PREFIX = "VOICE_MSG::";
 
-/* ==================== РАЦИЯ ==================== */
 export function ChatView({
   chat,
   nick,
@@ -159,6 +159,13 @@ export function ChatView({
   const [reply, setReply] = useState<ReplyTo | null>(null);
   const [emojiOpen, setEmojiOpen] = useState(false);
   const [sendError, setSendError] = useState(false);
+
+  const [recording, setRecording] = useState(false);
+  const [recSec, setRecSec] = useState(0);
+  const mediaRecRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const timerRef = useRef<number | null>(null);
+
   const boxRef = useRef<HTMLDivElement>(null);
   const stickRef = useRef(true);
 
@@ -182,30 +189,103 @@ export function ChatView({
     }
   };
 
-  return (
-    <section className={cn("view chat-view", tab === "chat" && "active")}>
-      <div className="chat-top">
-        <div>
-          <div className="chat-title">
-            РАЦИЯ<span>.</span>
-          </div>
-          <div className="chat-sub">ОТКРЫТЫЙ КАНАЛ СВЯЗИ</div>
-        </div>
-        <span className="chat-online">
-          <span className="live-dot" />
-          {online} В СЕТИ
-        </span>
-      </div>
+  const toggleVoice = async () => {
+    if (recording) {
+      mediaRecRef.current?.stop();
+      setRecording(false);
+      if (timerRef.current) clearInterval(timerRef.current);
+      return;
+    }
 
-      <div className="nick-card">
-        <div className="avatar" style={avatarStyle(nick)}>
-          {nick.slice(0, 1).toUpperCase()}
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mr = new MediaRecorder(stream);
+      chunksRef.current = [];
+      mr.ondataavailable = (ev) => {
+        if (ev.data.size > 0) chunksRef.current.push(ev.data);
+      };
+      mr.onstop = () => {
+        stream.getTracks().forEach((tr) => tr.stop());
+        const blob = new Blob(chunksRef.current, { type: "audio/webm" });
+        const reader = new FileReader();
+        reader.onloadend = async () => {
+          const base64 = String(reader.result || "");
+          if (base64.startsWith("data:audio")) {
+            try {
+              await chat.send(`${VOICE_PREFIX}${base64}`, reply ?? undefined);
+              setReply(null);
+            } catch {
+              setSendError(true);
+            }
+          }
+        };
+        reader.readAsDataURL(blob);
+      };
+      mediaRecRef.current = mr;
+      mr.start();
+      setRecSec(0);
+      setRecording(true);
+      timerRef.current = window.setInterval(() => {
+        setRecSec((s) => {
+          if (s >= 14) {
+            mr.stop();
+            setRecording(false);
+            if (timerRef.current) clearInterval(timerRef.current);
+            return 0;
+          }
+          return s + 1;
+        });
+      }, 1000);
+    } catch {
+      alert("Разрешите доступ к микрофону в настройках браузера/приложения для записи голосовых");
+    }
+  };
+
+  return (
+    <section
+      className={cn("view chat-view", tab === "chat" && "active")}
+      style={{ paddingBottom: "8px" }}
+    >
+      <div
+        className="nick-card"
+        style={{
+          padding: "6px 10px",
+          marginBottom: "6px",
+          minHeight: "36px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "8px",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+          <div
+            className="avatar"
+            style={{
+              ...avatarStyle(nick),
+              width: "26px",
+              height: "26px",
+              fontSize: "12px",
+              flexShrink: 0,
+            }}
+          >
+            {nick.slice(0, 1).toUpperCase()}
+          </div>
+          <div
+            className="nick"
+            style={{ fontSize: "13px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
+          >
+            {nick}
+          </div>
+          <span style={{ fontSize: "10px", color: "#a3e635", fontWeight: 700, whiteSpace: "nowrap" }}>
+            · {online} в сети
+          </span>
         </div>
-        <div className="nick-info">
-          <div className="lbl">ТВОЙ ПОЗЫВНОЙ</div>
-          <div className="nick">{nick}</div>
-        </div>
-        <button className="change-btn" onClick={onChangeNick}>
+        <button
+          className="change-btn"
+          onClick={onChangeNick}
+          style={{ padding: "4px 8px", fontSize: "10px", flexShrink: 0 }}
+        >
           СМЕНИТЬ
         </button>
       </div>
@@ -235,6 +315,10 @@ export function ChatView({
         {chat.messages.map(([id, m]) => {
           const mine = m.sid === chat.sid;
           const author = m.nick || "Сталкер";
+          const rawText = m.text || "";
+          const isVoice = rawText.startsWith(VOICE_PREFIX);
+          const audioSrc = isVoice ? rawText.slice(VOICE_PREFIX.length) : "";
+
           return (
             <div key={id} className={cn("msg-wrap", mine && "mine")}>
               <span className="avatar" style={avatarStyle(author)}>
@@ -247,15 +331,34 @@ export function ChatView({
                 </div>
                 {m.replyTo && (
                   <div className="msg-quote">
-                    <b>{m.replyTo.nick}:</b> {m.replyTo.text}
+                    <b>{m.replyTo.nick}:</b>{" "}
+                    {m.replyTo.text.startsWith(VOICE_PREFIX) ? "🎤 Голосовое сообщение" : m.replyTo.text}
                   </div>
                 )}
-                <div className="msg-text">{m.text}</div>
+                {isVoice ? (
+                  <audio
+                    controls
+                    src={audioSrc}
+                    style={{
+                      width: "215px",
+                      height: "34px",
+                      marginTop: "4px",
+                      filter: "invert(0.9) hue-rotate(180deg)",
+                    }}
+                  />
+                ) : (
+                  <div className="msg-text">{rawText}</div>
+                )}
                 <button
                   className="msg-reply"
-                  onClick={() => setReply({ nick: author, text: (m.text || "").slice(0, 60) })}
+                  onClick={() =>
+                    setReply({
+                      nick: author,
+                      text: isVoice ? "🎤 Голосовое сообщение" : rawText.slice(0, 80),
+                    })
+                  }
                 >
-                  ↳ ОТВЕТИТЬ
+                  ОТВЕТИТЬ
                 </button>
               </div>
             </div>
@@ -263,7 +366,9 @@ export function ChatView({
         })}
       </div>
 
-      {sendError && <div className="chat-error">НЕ УДАЛОСЬ ОТПРАВИТЬ — ПРОВЕРЬ СВЯЗЬ И ПОПРОБУЙ СНОВА</div>}
+      {sendError && (
+        <div className="chat-error">НЕ УДАЛОСЬ ОТПРАВИТЬ — ПРОВЕРЬ СВЯЗЬ И ПОПРОБУЙ СНОВА</div>
+      )}
 
       <div className={cn("reply-bar", reply && "visible")}>
         <span>{reply ? `ОТВЕТ ДЛЯ ${reply.nick}: ${reply.text}` : ""}</span>
@@ -275,22 +380,53 @@ export function ChatView({
       <form className="chat-form" onSubmit={send}>
         <div className={cn("emoji-panel", emojiOpen && "open")}>
           {EMOJIS.map((e) => (
-            <button type="button" key={e} className="emoji-item" onClick={() => setText((t) => t + e)}>
+            <button
+              type="button"
+              key={e}
+              className="emoji-item"
+              onClick={() => setText((t) => t + e)}
+            >
               {e}
             </button>
           ))}
         </div>
-        <button type="button" className="emoji-btn" onClick={() => setEmojiOpen((o) => !o)} aria-label="Смайлы">
-          🙂
+        <button
+          type="button"
+          className="emoji-btn"
+          onClick={() => setEmojiOpen((o) => !o)}
+          aria-label="Смайлы"
+        >
+          ☺
         </button>
         <input
           className="chat-input"
           value={text}
           maxLength={240}
-          placeholder="Сообщение в эфир…"
+          placeholder={recording ? `Идёт запись... 0:${String(recSec).padStart(2, "0")}` : "Сообщение в эфир…"}
           autoComplete="off"
           onChange={(e) => setText(e.target.value)}
         />
+        <button
+          type="button"
+          onClick={() => void toggleVoice()}
+          aria-label="Голосовое сообщение"
+          style={{
+            background: recording ? "#ef4444" : "rgba(255,107,0,0.16)",
+            border: "1px solid rgba(255,107,0,0.45)",
+            color: "#fff",
+            borderRadius: "8px",
+            width: "36px",
+            height: "36px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: "14px",
+            flexShrink: 0,
+            cursor: "pointer",
+          }}
+        >
+          {recording ? "⏹" : "🎤"}
+        </button>
         <button type="submit" className="send-btn" aria-label="Отправить">
           <SendIcon />
         </button>
@@ -298,41 +434,16 @@ export function ChatView({
     </section>
   );
 }
-
-/* ==================== БУНКЕР ==================== */
 export function BunkerView({ online }: { online: number }) {
-  const { tab, status, quality, quality32Available } = useRadio();
-  const [copied, setCopied] = useState(false);
+  const { tab, status, quality } = useRadio();
   const onAir = isOnAir(status);
-  const url = streamUrl(quality, status);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = url;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-      } catch {
-        /* noop */
-      }
-      ta.remove();
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   return (
     <section className={cn("view", tab === "bunker" && "active")}>
       <div className="view-head">
         <div>
           <div className="eyebrow">ДОСЬЕ УЗЛА</div>
-          <h1 className="view-title">
-            БУНКЕР<span>.</span>
-          </h1>
+          <h1 className="view-title">БУНКЕР</h1>
         </div>
         <span className={cn("live-chip", !onAir && "offline")}>
           <span className={cn("live-dot", !onAir && "off")} />
@@ -357,7 +468,7 @@ export function BunkerView({ online }: { online: number }) {
       </div>
 
       <p className="about">
-        Независимое подземное онлайн-радио. <b>Круглосуточный эфир без цензуры</b>: тяжёлые риффы, андеграунд и
+        Независимое подземное онлайн-радио. <b>Круглосуточный эфир без цензуры:</b> тяжёлые риффы, андеграунд и
         живое общение сталкеров в прямом эфире.
       </p>
 
@@ -389,22 +500,7 @@ export function BunkerView({ online }: { online: number }) {
         </div>
         <div className="spec-row">
           <span className="spec-label">КАЧЕСТВО</span>
-          <span className="spec-value">128 / 32 KBPS</span>
-        </div>
-        <div className="spec-row">
-          <span className="spec-label">РЕЗЕРВ 32 KBPS</span>
-          <span
-            className={cn(
-              "spec-value",
-              quality32Available === false ? "off" : quality32Available === true ? "on" : "",
-            )}
-          >
-            {quality32Available === false ? "НЕДОСТУПЕН" : quality32Available === true ? "ДОСТУПЕН" : "ПРОВЕРКА"}
-          </span>
-        </div>
-        <div className="spec-row">
-          <span className="spec-label">КОДЕК</span>
-          <span className="spec-value">MP3 • STEREO</span>
+          <span className="spec-value">128 KBPS STEREO</span>
         </div>
         <div className="spec-row">
           <span className="spec-label">РЕЖИМ</span>
@@ -414,19 +510,13 @@ export function BunkerView({ online }: { online: number }) {
 
       <div className="section-label">СВЯЗЬ</div>
       <a href={VK_URL} target="_blank" rel="noopener noreferrer" className="vk-link">
-        <span className="vk-mark">VK</span>
+        <span className="vk-mark">ВК</span>
         <span className="vk-info">
           <span className="vk-title">Официальная группа ВКонтакте</span>
           <span className="vk-sub">НОВОСТИ • РЕЛИЗЫ • ЭФИР</span>
         </span>
         <ArrowUpRightIcon />
       </a>
-
-      <button className={cn("copy-btn", copied && "done")} onClick={copy}>
-        {copied ? <CheckIcon /> : <CopyIcon />}
-        {copied ? "Скопировано" : "Скопировать ссылку на поток"}
-      </button>
-      <div className="stream-url">{url}</div>
 
       <div className="footer-note">ОНЛАЙН-РАДИО • 24/7 • БУНКЕР 36</div>
     </section>
