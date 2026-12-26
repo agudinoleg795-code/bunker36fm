@@ -65,7 +65,16 @@ export function TopBar({ online }: { online: number }) {
           </div>
         </div>
         <div className="top-actions">
-          <span className="live-badge">
+                    <span
+            className="listeners"
+            style={{ fontVariantNumeric: "tabular-nums", fontWeight: 700, color: "#f3f4f6" }}
+            title="Текущее время"
+          >
+            {hhmm}
+          </span>
+          
+            <span className="live-badge">
+                      
             <span className={cn("live-dot", !onAir && "off")} />
             {onAir ? "LIVE" : "OFF"}
           </span>
@@ -76,20 +85,8 @@ export function TopBar({ online }: { online: number }) {
         </div>
       </div>
 
-      <div className="status-strip">
-        <div className="status-cell">
-          <span>ЭФИР</span>
-          <b className={onAir ? "lime" : "red"}>{onAir ? "В ЭФИРЕ" : "ОФФЛАЙН"}</b>
-        </div>
-        <div className="status-cell">
-          <span>ПОТОК</span>
-          <b className="orange">{quality} KBPS</b>
-        </div>
-        <div className="status-cell">
-          <span>СЕЙЧАС</span>
-          <b>{hhmm}</b>
-        </div>
-      </div>
+                
+          
 
       <Ticker />
     </header>
