@@ -206,7 +206,7 @@ function Shell() {
               <BunkerView online={chat.online} />
             </main>
 
-            <MiniPlayer />
+            
             <BottomNav />
           </>
         )}
