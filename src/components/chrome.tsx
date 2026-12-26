@@ -58,12 +58,14 @@ export function TopBar({ online }: { online: number }) {
     <header className="topbar">
       <div className="topbar-row">
         <div className="mark">36</div>
-        <div className="brand-copy">
-          <div className="brand-kicker">ОНЛАЙН-РАДИО • 24/7</div>
-          <div className="brand-name">
+          <div className="brand-copy" style={{ minWidth: 0, flex: 1 }}>
+          <div className="brand-kicker" style={{ fontSize: "9px" }}>ОНЛАЙН-РАДИО</div>
+          <div className="brand-name" style={{ fontSize: "18px", whiteSpace: "nowrap" }}>
             БУНКЕР <em>36</em>
           </div>
         </div>
+        
+        
         <div className="top-actions">
                     <span
             className="listeners"
