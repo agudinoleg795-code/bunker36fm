@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  deleteChatMessage,
   dropPresence,
   fetchChat,
   fetchPresenceCount,
@@ -17,7 +18,6 @@ export function useChat() {
   const [tick, setTick] = useState(0);
   const lastHash = useRef("");
 
-  // опрос чата
   useEffect(() => {
     let alive = true;
     const load = async () => {
@@ -41,7 +41,6 @@ export function useChat() {
     };
   }, [tick]);
 
-  // presence
   useEffect(() => {
     let alive = true;
     const loop = async () => {
@@ -71,5 +70,11 @@ export function useChat() {
     setTick((t) => t + 1);
   }, []);
 
-  return { messages, online, sid, send };
+  const remove = useCallback(async (id: string) => {
+    setMessages((prev) => prev.filter(([msgId]) => msgId !== id));
+    await deleteChatMessage(id);
+    setTick((t) => t + 1);
+  }, []);
+
+  return { messages, online, sid, send, remove };
 }
