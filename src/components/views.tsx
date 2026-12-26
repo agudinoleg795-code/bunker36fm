@@ -349,17 +349,30 @@ export function ChatView({
                 ) : (
                   <div className="msg-text">{rawText}</div>
                 )}
-                <button
-                  className="msg-reply"
-                  onClick={() =>
-                    setReply({
-                      nick: author,
-                      text: isVoice ? "🎤 Голосовое сообщение" : rawText.slice(0, 80),
-                    })
-                  }
-                >
-                  ОТВЕТИТЬ
-                </button>
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "4px" }}>
+                  <button
+                    className="msg-reply"
+                    onClick={() =>
+                      setReply({
+                        nick: author,
+                        text: isVoice ? "🎤 Голосовое сообщение" : rawText.slice(0, 80),
+                      })
+                    }
+                  >
+                    ОТВЕТИТЬ
+                  </button>
+                  {mine && (
+                    <button
+                      type="button"
+                      className="msg-reply"
+                      style={{ color: "#f87171" }}
+                      onClick={() => void chat.remove(id)}
+                    >
+                      УДАЛИТЬ
+                    </button>
+                  )}
+                </div>
+
               </div>
             </div>
           );
