@@ -2,7 +2,7 @@ import { useRadio } from "../store";
 import { cn } from "../utils/cn";
 import roomBg from "../../room.jpg";
 
-const TABLE_URL = "https://myradio24.com";
+const TABLE_URL = ["https://myradio24.com", "ru", "table", "bunker36fm"].join("/");
 
 export function RequestsBox() {
   const { tab, status, track } = useRadio();
@@ -24,6 +24,7 @@ export function RequestsBox() {
         className="panel"
         style={{
           marginBottom: "10px",
+          flexShrink: 0,
           border: "1px solid rgba(255, 107, 0, 0.45)",
           background: `linear-gradient(180deg, rgba(14,14,17,0.88) 0%, rgba(14,14,17,0.96) 100%), url(${roomBg}) center/cover no-repeat`,
         }}
@@ -39,6 +40,7 @@ export function RequestsBox() {
 
       <div
         style={{
+          flexShrink: 0,
           borderRadius: "12px",
           overflow: "hidden",
           border: "1px solid rgba(255, 107, 0, 0.55)",
@@ -58,26 +60,22 @@ export function RequestsBox() {
             fontWeight: 700,
             letterSpacing: "0.8px",
             color: "#ff8c3a",
-            position: "relative",
-            zIndex: 2,
           }}
         >
           <span>ВЫБЕРИ ТРЕК И НАЖМИ «ЗАКАЗАТЬ»</span>
           <span>БУНКЕР 36</span>
         </div>
-        <div style={{ overflow: "hidden", height: "500px", background: "#f4f4f5" }}>
-          <iframe
-            src={TABLE_URL}
-            title="Стол заказов Бункер 36"
-            style={{
-              width: "100%",
-              height: "575px",
-              marginTop: "-75px",
-              border: "none",
-              display: "block",
-            }}
-          />
-        </div>
+        <iframe
+          src={TABLE_URL}
+          title="Стол заказов Бункер 36"
+          style={{
+            width: "100%",
+            height: "540px",
+            border: "none",
+            display: "block",
+            background: "#ffffff",
+          }}
+        />
       </div>
 
       <div className="footer-note">ЗАКАЗЫ ПОПАДАЮТ В ОЧЕРЕДЬ AUTO-DJ АВТОМАТИЧЕСКИ</div>
