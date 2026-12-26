@@ -356,6 +356,106 @@ export function PlayerView() {
           <span className="vol-value">{Math.round(volume * 100)}%</span>
         </div>
       </div>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "8px",
+          marginLeft: "-6px",
+          marginRight: "-6px",
+          width: "calc(100% + 12px)",
+          marginTop: "2px",
+          marginBottom: "2px",
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => sendReaction("rock")}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "11px 12px",
+            borderRadius: "10px",
+            border:
+              reactFlash === "rock"
+                ? "1px solid #ff6b00"
+                : "1px solid rgba(255, 107, 0, 0.45)",
+            background:
+              reactFlash === "rock"
+                ? "rgba(255, 107, 0, 0.28)"
+                : "linear-gradient(180deg, rgba(26, 26, 30, 0.95), rgba(14, 14, 17, 0.98))",
+            color: "#f4f4f5",
+            fontWeight: 800,
+            fontSize: "12px",
+            letterSpacing: "0.5px",
+            cursor: "pointer",
+            boxShadow:
+              reactFlash === "rock"
+                ? "0 0 18px rgba(255, 107, 0, 0.55)"
+                : "0 4px 12px rgba(0, 0, 0, 0.45)",
+            transition: "all 0.15s ease",
+          }}
+        >
+          <span>🤘 КАЧАЕТ!</span>
+          <span
+            style={{
+              background: "rgba(255, 107, 0, 0.22)",
+              color: "#ff8c3a",
+              padding: "2px 7px",
+              borderRadius: "6px",
+              fontSize: "11px",
+              fontVariantNumeric: "tabular-nums",
+            }}
+          >
+            {rockCount}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => sendReaction("toast")}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "11px 12px",
+            borderRadius: "10px",
+            border:
+              reactFlash === "toast"
+                ? "1px solid #f59e0b"
+                : "1px solid rgba(245, 158, 11, 0.4)",
+            background:
+              reactFlash === "toast"
+                ? "rgba(245, 158, 11, 0.25)"
+                : "linear-gradient(180deg, rgba(26, 26, 30, 0.95), rgba(14, 14, 17, 0.98))",
+            color: "#f4f4f5",
+            fontWeight: 800,
+            fontSize: "12px",
+            letterSpacing: "0.5px",
+            cursor: "pointer",
+            boxShadow:
+              reactFlash === "toast"
+                ? "0 0 18px rgba(245, 158, 11, 0.5)"
+                : "0 4px 12px rgba(0, 0, 0, 0.45)",
+            transition: "all 0.15s ease",
+          }}
+        >
+          <span>🥃 ЧОКНУТЬСЯ!</span>
+          <span
+            style={{
+              background: "rgba(245, 158, 11, 0.2)",
+              color: "#fbbf24",
+              padding: "2px 7px",
+              borderRadius: "6px",
+              fontSize: "11px",
+              fontVariantNumeric: "tabular-nums",
+            }}
+          >
+            {toastCount}
+          </span>
+        </button>
+      </div>
 
       <div className="queue">
         <div className="queue-head">
