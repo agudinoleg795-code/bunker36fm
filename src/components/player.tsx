@@ -75,7 +75,9 @@ export function PlayerView() {
 
   return (
     <section className={cn("view", tab === "player" && "active")}>
-      <div className={cn("hero", (playing || connecting) && "playing")}>
+      <div className={cn("hero", (playing || connecting) && "playing")} style={{ minHeight: "145px", height: "145px", padding: "10px 14px" }}>
+        
+        
         <img className="hero-img" src={IMAGES.stage} alt="Подземная сцена БУНКЕР 36" draggable={false} />
         <div className="hero-shade" />
         <span className="hc tl" />
@@ -110,9 +112,10 @@ export function PlayerView() {
                       <div
             className="hero-cover-wrap"
             style={{
-              width: "84px",
-              height: "84px",
-              minWidth: "84px",
+              width: "68px",
+              height: "68px",
+              minWidth: "68px",
+              
               margin: 0,
               transform: "none",
               borderRadius: "10px",
@@ -288,7 +291,10 @@ export function PlayerView() {
       </div>
         {typeof navigator !== "undefined" && !navigator.userAgent.includes("wv") && (
           <a
-                 href={["https://raw", "githubusercontent", "com/agudinoleg795-code/bunker36fm/main/Bunker36.apk"].join(".")}
+           href={
+          "https://raw.githubusercontent." +
+          "com/agudinoleg795-code/bunker36fm/main/Bunker36.apk"
+           }
             
             
             download="Bunker36.apk"
