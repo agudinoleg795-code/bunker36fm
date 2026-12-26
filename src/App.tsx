@@ -201,6 +201,8 @@ function Shell() {
                 onChangeNick={() => setNickOpen(true)}
                 online={chat.online}
               />
+                  <RequestsBox />
+                            
               <BunkerView online={chat.online} />
             </main>
 
