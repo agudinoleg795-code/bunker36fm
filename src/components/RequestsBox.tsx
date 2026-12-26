@@ -1,72 +1,82 @@
-import { useState, type CSSProperties } from "react";
+import { useRadio } from "../store";
+import { cn } from "../utils/cn";
 import roomBg from "../../room.jpg";
 
-const TABLE_URL = "https://myradio24.com/ru/table/bunker36fm";
-
-const sBox: CSSProperties = {
-  marginTop: 12,
-  border: "1px solid rgba(255,107,0,.35)",
-};
-
-const sRow: CSSProperties = {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: 8,
-  flexWrap: "wrap",
-};
-
-const sBtn: CSSProperties = {
-  background: "#ff6b00",
-  color: "#09090b",
-  border: "none",
-  borderRadius: 6,
-  padding: "6px 12px",
-  fontWeight: 700,
-  fontSize: 11,
-  cursor: "pointer",
-};
+const TABLE_URL = "https://myradio24.com";
 
 export function RequestsBox() {
-  const [tableOpen, setTableOpen] = useState(false);
+  const { tab, status, track } = useRadio();
 
   return (
-    <section className="panel" style={sBox}>
-      <header className="panel-head" style={sRow}>
-        <span>
-          <b className="panel-title">СТОЛ ЗАКАЗОВ</b> · AUTO-DJ
+    <section className={cn("view", tab === "order" && "active")}>
+      <div className="view-head">
+        <div>
+          <div className="eyebrow">AUTO-DJ · ПРИЁМ ЗАЯВОК</div>
+          <h1 className="view-title">СТОЛ ЗАКАЗОВ</h1>
+        </div>
+        <span className="live-chip">
+          <span className="live-dot" />
+          24/7
         </span>
-        <button
-          type="button"
-          style={sBtn}
-          onClick={() => setTableOpen((v) => !v)}
-        >
-          {tableOpen ? "СКРЫТЬ СТОЛ" : "🎵 ЗАКАЗАТЬ В ЭФИР"}
-        </button>
-      </header>
+      </div>
 
-      {tableOpen && (
+      <div
+        className="panel"
+        style={{
+          marginBottom: "10px",
+          border: "1px solid rgba(255, 107, 0, 0.45)",
+          background: `linear-gradient(180deg, rgba(14,14,17,0.88) 0%, rgba(14,14,17,0.96) 100%), url(${roomBg}) center/cover no-repeat`,
+        }}
+      >
+        <div className="panel-head" style={{ marginBottom: "6px" }}>
+          <span className="panel-title">СЕЙЧАС В ЭФИРЕ</span>
+          <span className="panel-note">{status?.djname?.toUpperCase() || "AUTO-DJ"}</span>
+        </div>
+        <div style={{ fontSize: "13px", fontWeight: 700, color: "#f4f4f5" }}>
+          {track.artist} — {track.title}
+        </div>
+      </div>
+
+      <div
+        style={{
+          borderRadius: "12px",
+          overflow: "hidden",
+          border: "1px solid rgba(255, 107, 0, 0.55)",
+          background: "#121215",
+          boxShadow: "0 10px 28px rgba(0, 0, 0, 0.65)",
+        }}
+      >
         <div
           style={{
-            marginTop: 10,
-            borderRadius: 8,
-            overflow: "hidden",
-            border: "1px solid rgba(255, 107, 0, 0.5)",
-            background: `linear-gradient(rgba(15, 15, 18, 0.35), rgba(15, 15, 18, 0.45)), url(${roomBg}) center/cover no-repeat`,
+            padding: "8px 12px",
+            background: "linear-gradient(90deg, rgba(255,107,0,0.22), rgba(20,20,24,0.95))",
+            borderBottom: "1px solid rgba(255, 107, 0, 0.35)",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            fontSize: "11px",
+            fontWeight: 700,
+            letterSpacing: "0.8px",
+            color: "#ff8c3a",
           }}
         >
-          <iframe
-            src={TABLE_URL}
-            title="Стол заказов Бункер 36"
-            style={{
-              width: "100%",
-              height: 450,
-              border: "none",
-              display: "block",
-            }}
-          />
+          <span>ВЫБЕРИ ТРЕК ИЗ БАЗЫ И НАЖМИ «ЗАКАЗАТЬ»</span>
+          <span>БУНКЕР 36</span>
         </div>
-      )}
+        <iframe
+          src={TABLE_URL}
+          title="Стол заказов Бункер 36"
+          style={{
+            width: "100%",
+            height: "520px",
+            border: "none",
+            display: "block",
+            filter: "invert(0.91) hue-rotate(180deg) contrast(1.06)",
+          }}
+        />
+      </div>
+
+      <div className="footer-note">ЗАКАЗЫ ПОПАДАЮТ В ОЧЕРЕДЬ AUTO-DJ АВТОМАТИЧЕСКИ</div>
     </section>
   );
 }
