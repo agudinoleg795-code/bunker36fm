@@ -91,26 +91,35 @@ export function PlayerView() {
           <span className="chip-code">MP3 · {quality} KBPS</span>
         </div>
 
-                        <div className="hero-body" style={{ alignItems: "center", gap: "12px" }}>
+                                <div
+          className="hero-body"
+          style={{
+            display: "flex",
+            alignItems: "flex-end",
+            justifyContent: "space-between",
+            gap: "12px",
+            paddingBottom: "4px",
+          }}
+        >
           <div className="hero-text" style={{ flex: 1, minWidth: 0 }}>
             <div className="hero-kicker">СЕЙЧАС В ЭФИРЕ</div>
             <div className="hero-title">{track.title}</div>
             <div className="hero-artist">{track.artist}</div>
           </div>
-                    <div
+          <div
             className="hero-cover-wrap"
             style={{
-              width: "76px",
-              height: "76px",
-              minWidth: "76px",
-              marginBottom: "6px",
+              width: "84px",
+              height: "84px",
+              minWidth: "84px",
               borderRadius: "10px",
               overflow: "hidden",
-              border: "2px solid rgba(255, 107, 0, 0.75)",
-              boxShadow: "0 6px 20px rgba(0, 0, 0, 0.75)",
+              border: "2px solid rgba(255, 107, 0, 0.8)",
+              boxShadow: "0 6px 20px rgba(0, 0, 0, 0.8)",
               position: "relative",
             }}
           >
+
                       
 
             <img
