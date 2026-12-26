@@ -58,22 +58,26 @@ export function RequestsBox() {
             fontWeight: 700,
             letterSpacing: "0.8px",
             color: "#ff8c3a",
+            position: "relative",
+            zIndex: 2,
           }}
         >
-          <span>ВЫБЕРИ ТРЕК ИЗ БАЗЫ И НАЖМИ «ЗАКАЗАТЬ»</span>
+          <span>ВЫБЕРИ ТРЕК И НАЖМИ «ЗАКАЗАТЬ»</span>
           <span>БУНКЕР 36</span>
         </div>
-        <iframe
-          src={TABLE_URL}
-          title="Стол заказов Бункер 36"
-          style={{
-            width: "100%",
-            height: "520px",
-            border: "none",
-            display: "block",
-            filter: "invert(0.91) hue-rotate(180deg) contrast(1.06)",
-          }}
-        />
+        <div style={{ overflow: "hidden", height: "500px", background: "#f4f4f5" }}>
+          <iframe
+            src={TABLE_URL}
+            title="Стол заказов Бункер 36"
+            style={{
+              width: "100%",
+              height: "575px",
+              marginTop: "-75px",
+              border: "none",
+              display: "block",
+            }}
+          />
+        </div>
       </div>
 
       <div className="footer-note">ЗАКАЗЫ ПОПАДАЮТ В ОЧЕРЕДЬ AUTO-DJ АВТОМАТИЧЕСКИ</div>
