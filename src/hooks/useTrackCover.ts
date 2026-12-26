@@ -3,6 +3,37 @@ import { IMAGES } from "../assets/images";
 
 const cache = new Map<string, string>();
 
+function fetchJsonpCover(q: string): Promise<string | null> {
+  return new Promise((resolve) => {
+    const cb = `__dz_cb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+    const script = document.createElement("script");
+    const timer = window.setTimeout(() => {
+      cleanup();
+      resolve(null);
+    }, 5000);
+
+    function cleanup() {
+      clearTimeout(timer);
+      delete (window as any)[cb];
+      script.remove();
+    }
+
+    (window as any)[cb] = (res: any) => {
+      cleanup();
+      const pic = res?.data?.[0]?.album?.cover_big || res?.data?.[0]?.album?.cover_medium;
+      resolve(pic || null);
+    };
+
+    const host = ["api", "deezer", "com"].join(".");
+    script.src = `https://${host}/search?q=${encodeURIComponent(q)}&limit=1&output=jsonp&callback=${cb}`;
+    script.onerror = () => {
+      cleanup();
+      resolve(null);
+    };
+    document.body.appendChild(script);
+  });
+}
+
 export function useTrackCover(artist: string, title: string, rawImg?: string) {
   const [cover, setCover] = useState<string>(IMAGES.cover);
 
@@ -24,25 +55,12 @@ export function useTrackCover(artist: string, title: string, rawImg?: string) {
     }
 
     let cancelled = false;
-    const api = ["https://apple.com", "search"].join("/") + `?term=${encodeURIComponent(q)}&media=music&limit=1`;
-    fetch(api)
-    
-      .then((r) => r.json())
-      .then((data) => {
-        if (cancelled) return;
-        const art: string | undefined = data?.results?.[0]?.artworkUrl100;
-        if (art) {
-          const big = art.replace("100x100bb", "500x500bb");
-          cache.set(q, big);
-          setCover(big);
-        } else {
-          cache.set(q, IMAGES.cover);
-          setCover(IMAGES.cover);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setCover(IMAGES.cover);
-      });
+    fetchJsonpCover(q).then((url) => {
+      if (cancelled) return;
+      const finalUrl = url || IMAGES.cover;
+      cache.set(q, finalUrl);
+      setCover(finalUrl);
+    });
 
     return () => {
       cancelled = true;
